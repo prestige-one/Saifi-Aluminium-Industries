@@ -1,0 +1,101 @@
+import images from './images'
+import Placeholder from './Placeholder'
+import content from './content.json'
+import React, { useRef, useState } from 'react'
+import { useJourney } from './journey'
+const mainLinks = [1, 2, 3, 4, 5]
+const mobileLinks = [0, ...mainLinks, 7]
+export default function Hero({ Logo, Nav, enquire }) {
+  const menu = useRef(null),
+    root = useRef(null),
+    canvas = useRef(null)
+  const [paused, pause] = useState(false)
+  const [mode, setMode] = useState('static')
+  const jump = useJourney(root, canvas, paused, setMode)
+  return (
+    <section ref={root} id="home" aria-label="The Journey of Aluminium" data-mode={mode}>
+      <div className="sfa-screen">
+        <picture>
+          <source media="(orientation:portrait)" srcSet="/flight-portrait.webp" />
+          <img className="sfa-sky" fetchPriority="high" src="/flight.webp" alt="" />
+        </picture>
+        <div className="sfa-night" aria-hidden="true" />
+        <div aria-hidden="true" ref={canvas} className="sfa-film" />
+        <img className="sfa-symbol" src={images.symbol} alt="Saifi" />
+        <div className="sfa-wrap sfa-layout">
+          <header>
+            <Logo />
+            <nav>
+              <Nav items={mainLinks} />
+            </nav>
+            <div className="sfa-right">
+              <button className="sfa-outline" onClick={enquire}>
+                Business Enquiries
+              </button>
+              <button
+                className="sfa-menu"
+                aria-label="Open menu"
+                onClick={() => menu.current.showModal()}
+              >
+                <i />
+                <i />
+              </button>
+            </div>
+          </header>
+          <div className="sfa-stage">
+            {content.hero.slice(0, 4).map((s, i) => (
+              <div key={s} className="sfa-chapter">
+                <div className="sfa-kicker">Saifi Aluminium Industries</div>
+                {i === 0 ? <h1>{s}</h1> : i === 3 ? <p>{s}</p> : <h2>{s}</h2>}
+              </div>
+            ))}
+          </div>
+          <div className="sfa-end sfa-chapter">
+            <h2>{content.hero[4]}</h2>
+            <div className="sfa-actions">
+              <Placeholder className="sfa-primary">Explore Our Solutions</Placeholder>
+              <button className="sfa-outline" onClick={enquire}>
+                Get in Touch
+              </button>
+            </div>
+          </div>
+          <div className="sfa-controls">
+            <button className="sfa-skip" onClick={() => jump(26)}>
+              Skip intro
+            </button>
+            {mode === 'active' ? (
+              <div className="sfa-scroll">
+                <span />
+                Scroll to control flight
+              </div>
+            ) : (
+              <a className="sfa-scroll" href="#about">
+                <span />
+                Scroll to explore
+              </a>
+            )}
+            <div className="sfa-track">
+              <i />
+            </div>
+            <button
+              onClick={() => {
+                if (mode === 'end') {
+                  pause(false)
+                  jump(0)
+                } else pause(!paused)
+              }}
+              className="sfa-pause"
+            >
+              <i aria-hidden="true" className={paused || mode === 'end' ? 'sfa-play' : 'sfa-stop'} />
+              {mode === 'end' ? 'Replay' : paused ? 'Resume flight' : 'Pause flight'}
+            </button>
+          </div>
+        </div>
+      </div>
+      <dialog ref={menu} className="sfa-navigation">
+        <button onClick={() => menu.current.close()}>Close</button>
+        <Nav items={mobileLinks} close={() => menu.current.close()} />
+      </dialog>
+    </section>
+  )
+}

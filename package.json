@@ -1,0 +1,26 @@
+{
+  "name": "saifi-aluminium",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "preview": "next start -H 127.0.0.1 -p 3187",
+    "test": "node tests/enquiries.cjs && node tests/home.cjs && node tests/journey.cjs && node tests/scroll.cjs",
+    "format": "prettier --no-semi --single-quote --print-width 105 --write app components styles tests next.config.mjs"
+  },
+  "dependencies": {
+    "flag-icons": "7.9.0",
+    "gsap": "3.15.1",
+    "libphonenumber-js": "1.13.19",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "prettier": "3.10.3"
+  }
+}

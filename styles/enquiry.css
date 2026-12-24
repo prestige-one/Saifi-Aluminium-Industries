@@ -1,0 +1,175 @@
+.sfa-modal {
+  border-radius: 12px;
+  box-shadow: 0 24px 100px #03081150;
+  overscroll-behavior: contain;
+  padding: clamp(20px, 4vw, 38px);
+  max-height: 90dvh;
+}
+.sfa-modal::backdrop {
+  background: rgb(4 10 18 / 52%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sfa-modal[open] {
+    animation: sfa-modal-in 0.36s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+  .sfa-modal[open]::backdrop {
+    animation: sfa-shade-in 0.28s ease-out both;
+  }
+  @keyframes sfa-modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes sfa-shade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+.sfa-modal h2 {
+  margin: 24px 0 22px;
+}
+.sfa-modal .sfa-close {
+  font-size: 14px;
+}
+.sfa-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sfa-field {
+  min-width: 0;
+}
+.sfa-field[data-field='additional'] {
+  grid-column: 1/-1;
+}
+.sfa-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+.sfa-field label span {
+  color: #bd242d;
+  font-weight: 700;
+}
+.sfa-field :is(input, textarea, select),
+.sfa-dial {
+  border-radius: 5px;
+  border: 1px solid #cbd1d6;
+  color: #151c24;
+  background: #fff;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 10px;
+  font:
+    400 16px Archivo,
+    Arial,
+    sans-serif;
+}
+.sfa-field :is(input, textarea, select):focus,
+.sfa-dial:focus-within {
+  outline: 2px solid #545f68;
+  outline-offset: 1px;
+}
+.sfa-field textarea {
+  resize: vertical;
+  line-height: 1.4;
+}
+.sfa-field select {
+  cursor: pointer;
+}
+.sfa-field select:required:invalid {
+  color: #626970;
+}
+.sfa-phone {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 8px;
+}
+.sfa-dial {
+  position: relative;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 550;
+}
+.sfa-dial img {
+  width: 23px;
+  height: auto;
+  aspect-ratio: 4/3;
+  border-radius: 1px;
+  outline: 1px solid #0001;
+}
+.sfa-dial:after {
+  content: '';
+  margin-left: auto;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.sfa-field .sfa-dial select {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  padding: 0;
+}
+.sfa-field [aria-invalid='true'] {
+  border-color: #bd242d;
+}
+.sfa-modal .sfa-error {
+  font-size: 13px;
+  line-height: 1.35;
+  color: #ab1c28;
+  margin-top: 6px;
+}
+.sfa-modal .sfa-primary {
+  min-width: calc(50% - 8px);
+}
+.sfa-modal button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.sfa-notice {
+  font-size: 16px;
+  outline: none;
+}
+@media (max-width: 620px) {
+  .sfa-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .sfa-modal .sfa-primary {
+    width: 100%;
+  }
+  .sfa-modal small {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .sfa-modal h2 {
+    margin-top: 19px;
+  }
+  .sfa-modal .sfa-close {
+    font-size: 13px;
+  }
+}

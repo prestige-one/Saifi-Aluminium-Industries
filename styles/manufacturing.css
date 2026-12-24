@@ -1,0 +1,128 @@
+#manufacturing {
+  overflow: clip;
+  color: #f8f9fb;
+  background: #050608;
+}
+.sfa-vision {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(33.333vw, 540px);
+}
+.sfa-process {
+  position: relative;
+  z-index: 1;
+  width: 43%;
+  padding: clamp(36px, 4vw, 60px) 0;
+}
+.sfa-process small {
+  letter-spacing: 0.24em;
+  font-size: clamp(10px, 0.86vw, 13px);
+}
+.sfa-process small:before {
+  width: 3.25em;
+  height: 3px;
+  background: #e4b518;
+}
+.sfa-process h2 {
+  max-width: 19ch;
+  margin: clamp(16px, 1.6vw, 23px) 0 18px;
+  font-size: clamp(29px, 2.86vw, 43px);
+  line-height: 1.09;
+}
+.sfa-process p {
+  max-width: 49ch;
+  color: #d4d5d7;
+  font-size: clamp(15px, 1.18vw, 17px);
+  line-height: 1.45;
+}
+.sfa-process .sfa-link {
+  margin-top: 26px;
+  font-size: 14px;
+  min-height: 44px;
+  padding-inline: 25px;
+}
+.sfa-scan {
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 1272/724;
+  transform: translateX(-14.6%);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, #000 19%);
+}
+.sfa-scan img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+  height: 100%;
+  max-width: none;
+}
+.sfa-drawing,
+.sfa-beam {
+  display: none;
+}
+@media (min-width: 1620px) {
+  .sfa-scan {
+    mask-image: linear-gradient(to right, transparent, #000 19% 86%, transparent);
+  }
+}
+@media (max-width: 800px) {
+  .sfa-vision {
+    display: block;
+  }
+  .sfa-process {
+    width: 100%;
+    padding: 40px 0 14px;
+  }
+  .sfa-process h2 {
+    font-size: clamp(26px, 7.45vw, 35px);
+    margin: 14px 0;
+  }
+  .sfa-process p {
+    max-width: 60ch;
+  }
+  .sfa-process .sfa-link {
+    margin-top: 20px;
+    font-size: 13px;
+  }
+  .sfa-scan {
+    position: relative;
+    left: 50%;
+    height: auto;
+    width: 114vw;
+    transform: translateX(-56%);
+    mask-image: linear-gradient(transparent, #000 17%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sfa-drawing,
+  .sfa-beam {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: var(--sfa-opacity, 1);
+  }
+  .sfa-drawing {
+    clip-path: inset(0 0 0 var(--sfa-edge, 15%));
+    background: radial-gradient(ellipse at 35% 42%, #242931, #050608 66%);
+  }
+  .sfa-beam {
+    transform: translateX(var(--sfa-edge, 15%));
+  }
+  .sfa-beam:before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: #fffad1;
+    box-shadow:
+      0 0 4px 1px #ffd55a,
+      0 0 14px 4px #ffad22,
+      0 0 40px 10px #eb881152;
+  }
+}

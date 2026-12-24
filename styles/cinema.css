@@ -1,0 +1,56 @@
+header,
+nav,
+.sfa-right,
+.sfa-controls,
+.sfa-actions,
+.sfa-tones,
+.sfa-motion {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.8vw, 28px);
+}
+header {
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff30;
+}
+nav,
+.sfa-right button {
+  font-size: 13px;
+  font-weight: 500;
+}
+header nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 15px;
+}
+header nav a,
+.sfa-navigation a {
+  text-transform: uppercase;
+}
+nav a:hover,
+.sfa-navigation a:hover {
+  color: #f1d680;
+}
+.sfa-logo {
+  width: 165px;
+  flex-shrink: 0;
+}
+.sfa-logo img {
+  height: auto;
+}
+.sfa-right .sfa-outline {
+  min-height: 40px;
+  padding-inline: 21px;
+}
+.sfa-menu {
+  display: none;
+  width: 30px;
+}
+.sfa-menu i {
+  display: block;
+  height: 1px;
+  background: #fff;
+  margin: 7px 0;
+}

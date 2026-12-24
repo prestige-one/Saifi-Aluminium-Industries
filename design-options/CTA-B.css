@@ -1,0 +1,59 @@
+.sfa-final {
+  background: #eef0f2;
+  color: #101418;
+  text-align: left;
+  padding: clamp(58px, 6.6vw, 102px) 0;
+}
+.sfa-final:before {
+  background:
+    repeating-linear-gradient(0deg, #fff3 0 1px, transparent 1px 3px),
+    linear-gradient(
+      115deg,
+      #ccd2d8 0%,
+      #f9fafb 33%,
+      #e9edf0 56%,
+      #c3cbd1 76%,
+      #f7f9f9 96%
+    );
+}
+.sfa-final:after {
+  background: none;
+}
+.sfa-final .sfa-wrap {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 16px 40px;
+}
+.sfa-final small {
+  justify-content: flex-start;
+}
+.sfa-final small:before {
+  display: block;
+  background: #aa8122;
+}
+.sfa-final h2 {
+  margin: 0;
+  grid-column: 1;
+  max-width: none;
+}
+.sfa-final .sfa-primary {
+  grid-column: 2;
+  grid-row: 1/3;
+  color: #fff;
+  text-shadow: none;
+  background: linear-gradient(125deg, #10171b, #414a53 54%, #10171b);
+  padding-inline: 34px;
+  box-shadow:
+    inset 0 1px 1px #b6c3cc,
+    0 4px 12px #0002;
+}
+@media (max-width: 700px) {
+  .sfa-final .sfa-wrap {
+    display: block;
+  }
+  .sfa-final h2 {
+    margin: 20px 0 24px;
+    max-width: 16ch;
+  }
+}

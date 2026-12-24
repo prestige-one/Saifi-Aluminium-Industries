@@ -1,0 +1,137 @@
+{
+  "name": "Saifi Aluminium Industries",
+  "links": [
+    "Home",
+    "About Us",
+    "Products & Solutions",
+    "Industries",
+    "Manufacturing",
+    "Sustainability",
+    "Insights",
+    "Contact Us"
+  ],
+  "hero": [
+    "Precision in Every Form",
+    "Advancing Material. Shaping Possibilities.",
+    "Precision. Performance. Possibilities.",
+    "Saifi Aluminium Industries brings together a commitment to engineering excellence, material innovation and responsible manufacturing to address the evolving demands of modern industries.",
+    "Engineering the Future of Aluminium"
+  ],
+  "about": {
+    "heading": "Built on Legacy. Defined by Precision.",
+    "paragraphs": [
+      "Saifi Aluminium Industries is an industrial enterprise dedicated to aluminium manufacturing and material solutions for architecture, construction, engineering and infrastructure.",
+      "Backed by the business heritage of Saifi Group, established in 1968, our philosophy is defined by engineering precision, product integrity, technological advancement and long-term value creation.",
+      "With quality at the core of our approach, we recognise the importance of material performance, manufacturing efficiency and collaborative partnerships in shaping a progressive industrial landscape."
+    ],
+    "cta": "Discover Our Story"
+  },
+  "products": {
+    "label": "Our product vision",
+    "heading": "Engineered for Every Application",
+    "intro": "From architectural applications to industrial requirements, our vision is to develop a diversified portfolio of aluminium solutions aligned with the demands of modern industries.",
+    "items": [
+      [
+        "Aluminium Extrusions",
+        "louvers",
+        "Precision-engineered aluminium profiles for architectural, structural and industrial applications."
+      ],
+      [
+        "Architectural Aluminium Systems",
+        "villa",
+        "Material solutions for contemporary façades, glazing systems, windows and architectural applications."
+      ],
+      [
+        "Industrial Aluminium Solutions",
+        "engineering",
+        "Versatile aluminium components designed around functional performance and industry-specific requirements."
+      ],
+      [
+        "Surface Finishing",
+        "finish",
+        "Aluminium finishing solutions focused on durability, surface protection and aesthetic performance."
+      ]
+    ],
+    "cta": "Explore Products & Solutions"
+  },
+  "industries": {
+    "label": "Industries we aim to serve",
+    "heading": "Shaping the Industries of Tomorrow",
+    "intro": "Aluminium plays an integral role in shaping the built environment, advancing engineering and supporting the infrastructure of tomorrow.",
+    "items": [
+      [
+        "Architecture & Construction",
+        "hero",
+        "Material solutions for contemporary buildings, façades and structural applications."
+      ],
+      [
+        "Industrial Engineering",
+        "engineering",
+        "Aluminium applications focused on strength, versatility and functional efficiency."
+      ],
+      [
+        "Infrastructure & Transportation",
+        "rail",
+        "Lightweight and adaptable material solutions for evolving infrastructure requirements."
+      ],
+      [
+        "Energy & Emerging Technologies",
+        "solar",
+        "Aluminium applications supporting modern energy systems and technological advancement."
+      ]
+    ],
+    "cta": "Explore Industry Applications"
+  },
+  "manufacturing": {
+    "label": "Manufacturing vision",
+    "heading": "Driven by Technology. Defined by Quality.",
+    "intro": "At Saifi Aluminium Industries, our manufacturing philosophy integrates advanced technology, engineering precision and rigorous quality standards to deliver aluminium solutions that meet the evolving demands of modern industry.",
+    "cta": "Our Manufacturing Vision"
+  },
+  "values": {
+    "heading": "Advancing Industry. Preserving Tomorrow",
+    "items": [
+      [
+        "Engineering Precision",
+        "A commitment to accuracy, consistency and superior material performance."
+      ],
+      [
+        "Quality & Integrity",
+        "Quality-driven principles that underpin every aspect of our industrial approach."
+      ],
+      [
+        "Industrial Innovation",
+        "Advancing engineering through technology and modern manufacturing methodologies."
+      ],
+      [
+        "Environmental Responsibility",
+        "Prioritising material efficiency, responsible resource management and the circular potential of aluminium."
+      ]
+    ]
+  },
+  "group": {
+    "heading": "Since 1968",
+    "body": [
+      "Saifi Aluminium Industries represents the next chapter in Saifi Group’s continuing journey of enterprise and diversification.",
+      "With aluminium as our material and progress as our purpose, we look towards a future shaped by innovation, ambition and meaningful industrial partnerships."
+    ],
+    "cta": "Discover Saifi Group"
+  },
+  "contact": {
+    "title": "Let’s Shape the Future Together",
+    "label": "Business & Partnership Enquiries",
+    "fields": {
+      "firstName": "First Name",
+      "company": "Company Name",
+      "designation": "Designation",
+      "email": "Email",
+      "phone": "Contact Number",
+      "country": "Country",
+      "nature": "Nature of Enquiry",
+      "requirement": "Product or Service Requirement",
+      "additional": "Additional Information"
+    },
+    "cta": "Submit Enquiry",
+    "button": "Get in Touch"
+  }
+}

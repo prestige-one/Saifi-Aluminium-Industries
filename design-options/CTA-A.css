@@ -1,0 +1,35 @@
+.sfa-final:before {
+  background:
+    linear-gradient(
+      to bottom,
+      #0b0d11 0%,
+      rgba(11, 13, 17, 0.79) 22%,
+      rgba(11, 13, 17, 0.38) 62%,
+      rgba(8, 13, 17, 0.46) 82%,
+      #080d11 100%
+    ),
+    var(--studio) center 67% / cover;
+}
+.sfa-final {
+  padding-top: clamp(62px, 6vw, 90px);
+}
+.sfa-final .sfa-wrap:before {
+  content: '';
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #eef2ff35 25%,
+    #f7cb5b 50%,
+    #eef2ff35 75%,
+    transparent
+  );
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 1px;
+  width: min(88%, 1200px);
+}
+.sfa-final h2 {
+  text-shadow: 0 2px 16px #0006;
+}

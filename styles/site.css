@@ -1,0 +1,52 @@
+.sfa-film,
+.sfa-night {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.sfa-film canvas {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.sfa-film[data-engine='webgl'] canvas {
+  opacity: 1;
+}
+.sfa-night {
+  background: #080f1a url(/night.webp) center/cover;
+  opacity: 0;
+}
+#home[data-mode='static'] .sfa-night {
+  display: none;
+}
+.sfa-sky {
+  transform-origin: 50% 66%;
+}
+.sfa-navigation a {
+  overflow-wrap: anywhere;
+}
+
+.sfa-back-top.sfa-primary {
+  position: fixed;
+  z-index: 5;
+  right: max(clamp(16px, 2vw, 28px), env(safe-area-inset-right));
+  bottom: max(clamp(16px, 2vw, 28px), env(safe-area-inset-bottom));
+  width: clamp(44px, 4vw, 50px);
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 13px;
+  transition: opacity 0.25s, translate 0.3s, visibility 0.25s, transform 0.35s, box-shadow 0.3s;
+}
+.sfa-back-top[data-visible='false'] {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 8px;
+}
+@media (max-width: 1370px) {
+  .sfa-foot {
+    padding-right: max(28px, 74px - var(--pad));
+  }
+}
