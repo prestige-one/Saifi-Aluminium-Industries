@@ -45,13 +45,14 @@ export default function Hero({ Logo, Nav, enquire }) {
           <div className="sfa-stage">
             {content.hero.slice(0, 4).map((s, i) => (
               <div key={s} className="sfa-chapter">
-                <div className="sfa-kicker">Saifi Aluminium Industries</div>
+                <div className="sfa-kicker">{content.name}</div>
                 {i === 0 ? <h1>{s}</h1> : i === 3 ? <p>{s}</p> : <h2>{s}</h2>}
               </div>
             ))}
           </div>
           <div className="sfa-end sfa-chapter">
-            <h2>{content.hero[4]}</h2>
+            <h2>{content.name}</h2>
+            <p className="sfa-tagline">{content.hero[4]}</p>
             <div className="sfa-actions">
               <Placeholder className="sfa-primary">Explore Our Solutions</Placeholder>
               <button className="sfa-outline" onClick={enquire}>
@@ -60,7 +61,7 @@ export default function Hero({ Logo, Nav, enquire }) {
             </div>
           </div>
           <div className="sfa-controls">
-            <button className="sfa-skip" onClick={() => jump(26)}>
+            <button className="sfa-skip" onClick={() => jump(26, true)}>
               Skip intro
             </button>
             {mode === 'active' ? (

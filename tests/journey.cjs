@@ -11,7 +11,7 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
     const errors = []
     p.on('pageerror', (e) => errors.push(e.message))
     await p.addInitScript(() => {
-      window.stats = { slow: [], draws: 0, chapters: [], maxGap: 0 }
+      window.stats = { slow: [], draws: 0, chapters: [], maxGap: 0, nameFirst: false, taglineRising: false }
       let lastDraw = 0
       window.Worker = class extends Worker {
         constructor(...args) {
@@ -31,6 +31,11 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
       }).observe({ type: 'longtask', buffered: true })
       function tick() {
         if (document.querySelector('.sfa-film[data-engine]')) {
+          const end = document.querySelector('.sfa-end')
+          const tagline = end.querySelector('.sfa-tagline')
+          if (+end.style.opacity > 0.9 && +tagline.style.opacity === 0) stats.nameFirst = true
+          if (+tagline.style.opacity > 0 && +tagline.style.opacity < 1 && +end.style.opacity === 1)
+            stats.taglineRising = true
           document.querySelectorAll('.sfa-chapter').forEach((e, i) => {
             if (+e.style.opacity > 0.9 && !stats.chapters.includes(i)) stats.chapters.push(i)
           })
@@ -51,6 +56,10 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
       })),
     )
     assert.deepEqual(await p.evaluate(() => stats.chapters), [0, 1, 2, 3, 4])
+    assert(await p.evaluate(() => stats.nameFirst && stats.taglineRising))
+    assert.equal(await p.locator('.sfa-end h2').innerText(), 'Saifi Aluminium Industries')
+    assert.equal(await p.locator('.sfa-tagline').innerText(), 'Engineering the Future of Aluminium')
+    assert.equal(await p.locator('.sfa-tagline').evaluate((e) => e.style.opacity), '1')
     assert(
       await p.evaluate(
         () =>
@@ -64,6 +73,7 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
     assert.equal(await p.locator('dialog[open]').count(), 0)
     await p.mouse.wheel(0, -480)
     await p.waitForTimeout(700)
+    assert.equal(await p.locator('.sfa-tagline').evaluate((e) => e.style.opacity), '0')
     assert(
       await p.evaluate(
         () =>

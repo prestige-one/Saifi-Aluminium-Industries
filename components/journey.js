@@ -7,7 +7,7 @@ const ranges = [
   [4.85, 9.5],
   [10.35, 15.4],
   [16, 19.85],
-  [25.19, 28],
+  [24.66, 28],
 ]
 export function useJourney(root, canvas, paused, setMode) {
   const control = useRef()
@@ -29,6 +29,8 @@ export function useJourney(root, canvas, paused, setMode) {
     const titles = el.querySelectorAll('.sfa-chapter'),
       bar = el.querySelector('.sfa-track i'),
       cta = el.querySelector('.sfa-end'),
+      tagline = cta.querySelector('.sfa-tagline'),
+      actions = cta.querySelector('.sfa-actions'),
       skip = el.querySelector('.sfa-skip')
     let raf = 0,
       last = 0,
@@ -50,6 +52,12 @@ export function useJourney(root, canvas, paused, setMode) {
       () => jump(26),
       () => time >= 26,
     )
+    function reveal(node, opacity, rise) {
+      if (node.style.opacity === String(opacity)) return
+      node.style.opacity = opacity
+      node.style.transform = 'translateY(' + (1 - opacity) * rise + 'px)'
+      node.setAttribute('aria-hidden', String(!opacity))
+    }
     function show() {
       model.draw(time, x, y)
       const r = clamp((time - 23.66) / 1.69)
@@ -70,13 +78,16 @@ export function useJourney(root, canvas, paused, setMode) {
         const [start, end] = ranges[i]
         const opacity =
           i === 0 ? clamp((end - time) * 2) : clamp(Math.min((time - start) * 1.6, (end - time) * 2))
-        if (e.style.opacity === String(opacity)) return
-        e.style.opacity = opacity
-        e.style.transform = 'translateY(' + (1 - opacity) * 10 + 'px)'
-        e.setAttribute('aria-hidden', String(!opacity))
+        reveal(e, opacity, 10)
       })
+      // Scrub the subtitle and buttons on the same clock as the logo and name.
+      if (time >= 25.32 || tagline.style.opacity !== '0') {
+        const p = clamp((time - 25.32) / 0.62)
+        reveal(tagline, p * p * (3 - 2 * p), 8)
+        reveal(actions, clamp((time - 25.58) / 0.4), 5)
+      }
       cta.inert = time < 26
-      skip.hidden = time >= 25.18
+      skip.hidden = time >= 24.66
     }
     function resize() {
       model.resize()
@@ -139,6 +150,7 @@ export function useJourney(root, canvas, paused, setMode) {
     }
     function seek(pixels) {
       if (time >= 26 && pixels < 0) {
+        tagline.getAnimations().forEach((animation) => animation.cancel())
         time = 25.999
         setMode('active')
       }
@@ -152,7 +164,8 @@ export function useJourney(root, canvas, paused, setMode) {
       else if (pixels > 0) wait = 0
       sync()
     }
-    function jump(value) {
+    function jump(value, skipIntro = false) {
+      tagline.getAnimations().forEach((animation) => animation.cancel())
       time = value
       boost = 0
       last = 0
@@ -160,6 +173,12 @@ export function useJourney(root, canvas, paused, setMode) {
       input.lock(value < 26)
       setMode(value === 26 ? 'end' : 'active')
       show()
+      if (skipIntro && !motion.matches) {
+        tagline.animate(
+          [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { delay: 180, duration: 620, easing: 'ease-in-out', fill: 'backwards' },
+        )
+      }
       sync()
     }
     function move(e) {
@@ -226,5 +245,5 @@ export function useJourney(root, canvas, paused, setMode) {
   useEffect(() => {
     control.current?.pause(paused)
   }, [paused])
-  return (value) => control.current?.jump(value)
+  return (value, skipIntro) => control.current?.jump(value, skipIntro)
 }

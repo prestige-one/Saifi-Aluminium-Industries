@@ -238,8 +238,15 @@ header {
   text-align: center;
 }
 .sfa-end h2 {
-  max-width: 19ch;
+  max-width: 26ch;
   font-size: clamp(27px, min(3.55vw, 6svh), 52px);
+}
+.sfa-end .sfa-tagline {
+  margin: clamp(10px, 1.6svh, 16px) auto 0;
+  font-size: clamp(14px, 1.4vw, 20px);
+  letter-spacing: 0.015em;
+  color: #e4e9ef;
+  text-shadow: 0 1px 8px #03081099;
 }
 .sfa-actions {
   justify-content: center;
@@ -295,6 +302,10 @@ header {
   }
 }
 @media (max-height: 540px) {
+  .sfa-end .sfa-tagline {
+    margin-top: 5px;
+    font-size: 13px;
+  }
   .sfa-end h2,
   .sfa-stage :is(h1, h2) {
     font-size: clamp(18px, 6svh, 30px);
