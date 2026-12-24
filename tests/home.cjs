@@ -23,7 +23,16 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
       await p.goto(url)
       assert.deepEqual(
         await p.locator('section[id],footer[id]').evaluateAll((els) => els.map((el) => el.id)),
-        ['home', 'about', 'group', 'products', 'manufacturing', 'industries', 'sustainability', 'contact'],
+        [
+          'home',
+          'about',
+          'group',
+          'products',
+          'manufacturing',
+          'industries',
+          'sustainability',
+          'contact',
+        ],
       )
       assert.equal(await p.locator('a[href^="#sfa-"]').count(), 0)
       await p.evaluate(() => document.fonts.ready)
@@ -61,6 +70,12 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
         await p.click('header .sfa-outline')
         const form = p.locator('dialog[open] form')
         await form.waitFor()
+        const centerOffset = await form.evaluate((el) => {
+          const formRect = el.getBoundingClientRect()
+          const submit = el.querySelector('button[type=submit]').getBoundingClientRect()
+          return submit.left + submit.width / 2 - (formRect.left + formRect.width / 2)
+        })
+        assert(Math.abs(centerOffset) < 1, 'Submit Enquiry should be centered at ' + width)
         assert.equal(await form.locator('label').count(), 9)
         assert.equal(await form.locator('[type=file]').count(), 0)
         assert.deepEqual(
@@ -71,23 +86,29 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
         )
         assert.equal(await form.locator('.sfa-dial img').getAttribute('src'), '/flags/ae.svg')
         assert.equal(await form.locator('.sfa-dial span').textContent(), '+971')
-        await form.locator('button').click()
+        await form.locator('button[type=submit]').click()
         assert.equal(await form.locator('[aria-invalid=true]').count(), 4)
         assert.equal(posts.length, width === 1440 ? 0 : 1)
         await form.locator('input').first().fill('Preview')
         await form.locator('[type=email]').fill('preview@example.invalid')
         await form.locator('[name=country]').selectOption('AE')
         await form.locator('[type=tel]').fill('123')
-        await form.locator('button').click()
+        await form.locator('button[type=submit]').click()
         assert.equal(await form.locator('[aria-invalid=true]').count(), 1)
         await form.locator('[type=tel]').fill('0501234567')
         if (width === 390) {
-          await form.locator('[name=phoneRegion]').selectOption('LK')
+          await form.locator('.sfa-dial').tap()
+          const sriLanka = form.locator('[role=option]').filter({ hasText: 'Sri Lanka' })
+          await sriLanka.scrollIntoViewIfNeeded()
+          await sriLanka.locator('img[src]').waitFor()
+          await sriLanka.locator('img').evaluate((img) => img.decode())
+          assert.equal(await sriLanka.locator('img').getAttribute('src'), '/flags/lk.svg')
+          await sriLanka.tap()
           assert.equal(await form.locator('.sfa-dial span').textContent(), '+94')
           assert.equal(await form.locator('.sfa-dial img').getAttribute('src'), '/flags/lk.svg')
           await form.locator('[type=tel]').fill('0771234567')
         }
-        await form.locator('button').click()
+        await form.locator('button[type=submit]').click()
         await p.waitForSelector('[role=status]')
         assert(
           await p.locator('[role=status]').evaluate((el) => {

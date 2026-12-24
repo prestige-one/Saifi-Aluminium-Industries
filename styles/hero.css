@@ -183,7 +183,8 @@ header {
     width: 110px;
   }
   .sfa-kicker {
-    display: none;
+    font-size: 9px;
+    margin-bottom: 8px;
   }
   .sfa-stage h1 {
     font-size: 30px;

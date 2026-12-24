@@ -14,6 +14,7 @@ export function flight(canvas, bitmaps, low) {
     ['time', 'aspect', 'distance', 'dpr', 'night', 'roll', 'pitch', 'yaw'].map((k) => [k, { value: 0 }]),
   )
   let scale = 1
+  uniforms.framing = { value: new T.Vector2() }
   for (const [key, bitmap] of Object.entries(bitmaps)) {
     const texture = new T.Texture(bitmap)
     texture.needsUpdate = true
@@ -32,11 +33,12 @@ export function flight(canvas, bitmaps, low) {
       fragmentShader: `
  uniform sampler2D sky,stars;
  uniform float roll,pitch,yaw,night,time,aspect;
+ uniform vec2 framing;
  varying vec2 v;
  void main(){
- vec2 p=v*vec2(aspect,1.);
+ vec2 p=v*vec2(aspect,1.)/framing.y;
  p=mat2(cos(roll),sin(roll),-sin(roll),cos(roll))*p;
- vec2 uv=p*min(.444,.84/aspect)*vec2(.563,1.)+vec2(.505+yaw+.035*(1.-smoothstep(.5,1.15,aspect)),.239+pitch);
+ vec2 uv=p*min(.444,.84/framing.x)*vec2(.563,1.)+vec2(.505+yaw+.035*(1.-smoothstep(.5,1.15,framing.x)),.239+pitch);
  vec3 day=texture2D(sky,clamp(uv,.001,.999)).rgb;
  day=mix(day,vec3(.98,.61,.26),.09*exp(-abs(uv.y-.32)*14.));
  vec2 q=p*min(.423,.80/aspect)*vec2(.563,1.)+vec2(.5+.027*sin(.21*time)+.152*(1.-smoothstep(.45,1.11,aspect)),.468+.061*sin(.35*time));
@@ -53,14 +55,17 @@ export function flight(canvas, bitmaps, low) {
     embers = dust(uniforms),
     seal = mark(uniforms)
   scene.add(horizon, sand, lights, embers, seal)
-  let size
+  let size, posterAspect
   function resize({ w, h, ratio }) {
     size = { w, h, ratio }
     const d = Math.min(ratio, 1.5, Math.sqrt((low ? 520000 : 1390000) / (w * h))) * scale
     renderer.setSize(Math.round(w * d), Math.round(h * d), false)
     uniforms.dpr.value = d
     cam.aspect = uniforms.aspect.value = w / h
-    cam.fov = cam.aspect < 0.84 ? 78 : 62
+    // Match the source and object-fit: cover crop of the opening picture.
+    const portrait = cam.aspect <= 21 / 25
+    posterAspect = portrait ? 760 / 1540 : 1560 / 890
+    cam.fov = portrait ? 78 : 62
     cam.updateProjectionMatrix()
   }
   function draw(t, x = 0, y = 0) {
@@ -71,7 +76,15 @@ export function flight(canvas, bitmaps, low) {
     }
     const filtered = (fn, d) =>
       (fn(d - 18) + 4 * fn(d - 9) + 6 * fn(d) + 4 * fn(d + 9) + fn(d + 18)) / 16
-    const mobile = Math.min(1, cam.aspect * 1.32)
+    const opening = 1 - smooth(t, 0, 3.5)
+    const framing = cam.aspect + (posterAspect - cam.aspect) * opening
+    const zoom = 1 + Math.max(0, cam.aspect / posterAspect - 1) * opening
+    if (cam.zoom !== zoom) {
+      cam.zoom = zoom
+      cam.updateProjectionMatrix()
+    }
+    uniforms.framing.value.set(framing, zoom)
+    const mobile = Math.min(1, framing * 1.32)
     const height = (d) =>
       altitude(d) + 8.2 * ease(d, 57, 140) * (1 - ease(d, 143, 224)) + 64 * ease(d, 202, 350)
     const rise = smooth(t, 11.5, 16.5)

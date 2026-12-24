@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import { bindJourneyInput } from './input'
 import { renderer } from './renderer'
 const clamp = (v) => Math.min(1, Math.max(0, v))
+const fadeIn = 0.625
+const fadeOut = 0.5
 const ranges = [
   [0, 3.85],
   [4.85, 9.5],
@@ -9,6 +11,16 @@ const ranges = [
   [16, 19.85],
   [24.66, 28],
 ]
+
+// Ease only autoplay while the paragraph is fully visible. Scrubbing stays direct.
+function playbackRate(time) {
+  const [start, end] = ranges[3]
+  const edge = Math.min(time - (start + fadeIn), end - fadeOut - time)
+  const p = clamp(edge / 0.4)
+  // With the two 0.4s ramps, this stretches 2.725 timeline seconds to 5s.
+  return 1 - 0.5023 * p * p * (3 - 2 * p)
+}
+
 export function useJourney(root, canvas, paused, setMode) {
   const control = useRef()
   useEffect(() => {
@@ -76,8 +88,8 @@ export function useJourney(root, canvas, paused, setMode) {
       bar.style.transform = 'scaleX(' + time / 26 + ')'
       titles.forEach((e, i) => {
         const [start, end] = ranges[i]
-        const opacity =
-          i === 0 ? clamp((end - time) * 2) : clamp(Math.min((time - start) * 1.6, (end - time) * 2))
+        const entering = i === 0 ? 1 : (time - start) / fadeIn
+        const opacity = clamp(Math.min(entering, (end - time) / fadeOut))
         reveal(e, opacity, 10)
       })
       // Scrub the subtitle and buttons on the same clock as the logo and name.
@@ -112,7 +124,7 @@ export function useJourney(root, canvas, paused, setMode) {
         time += boost
         boost = 0
       }
-      const autoplay = halt || now < wait || boost < 0 ? 0 : dt
+      const autoplay = halt || now < wait || boost < 0 ? 0 : dt * playbackRate(time)
       if (extra || autoplay) time = Math.max(0, Math.min(26, time + autoplay + extra))
       else {
         if (!halt && time < 26) raf = requestAnimationFrame(frame)
@@ -138,11 +150,13 @@ export function useJourney(root, canvas, paused, setMode) {
         !document.querySelector('dialog[open]') &&
         (time < 26 || boost < 0)
       ) {
+        screen.style.removeProperty('--sfa-opening-state')
         if (!raf) {
           last = 0
           raf = requestAnimationFrame(frame)
         }
       } else {
+        screen.style.setProperty('--sfa-opening-state', 'paused')
         cancelAnimationFrame(raf)
         raf = 0
         boost = 0
@@ -231,6 +245,7 @@ export function useJourney(root, canvas, paused, setMode) {
       dead = true
       input.dispose()
       sync()
+      screen.style.removeProperty('--sfa-opening-state')
       control.current = null
       observer.disconnect()
       model.dispose()

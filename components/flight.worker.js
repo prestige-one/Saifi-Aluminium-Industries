@@ -25,6 +25,9 @@ self.onmessage = async ({ data }) => {
         ['/sky.webp', '/night.webp', '/sand.webp'].map(texture),
       )
       scene = flight(canvas, { sky, stars, surface }, low)
+      scene.resize(data.size)
+      self.postMessage('ready')
+      return
     }
     if (data.size) scene.resize(data.size)
     if (data.reduce) scene.reduce()

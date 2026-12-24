@@ -37,6 +37,10 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
           if (+tagline.style.opacity > 0 && +tagline.style.opacity < 1 && +end.style.opacity === 1)
             stats.taglineRising = true
           document.querySelectorAll('.sfa-chapter').forEach((e, i) => {
+            if (i === 3 && e.style.opacity === '1') {
+              stats.readStart ??= performance.now()
+              stats.readMs = performance.now() - stats.readStart
+            }
             if (+e.style.opacity > 0.9 && !stats.chapters.includes(i)) stats.chapters.push(i)
           })
         }
@@ -45,6 +49,11 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
       requestAnimationFrame(tick)
     })
     await p.goto(url)
+    assert.equal(await p.locator('.sfa-stage .sfa-kicker').count(), 1)
+    assert.equal(await p.locator('.sfa-stage .sfa-chapter:first-child .sfa-kicker').textContent(), 'Saifi Aluminium Industries')
+    assert(await p.locator('.sfa-stage .sfa-chapter:not(:first-child)').evaluateAll(
+      (els) => els.every((el) => !el.textContent.includes('Saifi Aluminium Industries')),
+    ))
     await p.waitForSelector('[data-engine=webgl]', { timeout: 10000 })
     await p.waitForSelector('#home[data-mode=end]', { timeout: 39000 })
     console.log(
@@ -56,6 +65,8 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
       })),
     )
     assert.deepEqual(await p.evaluate(() => stats.chapters), [0, 1, 2, 3, 4])
+    const readMs = await p.evaluate(() => stats.readMs)
+    assert(Math.abs(readMs - 5000) < 250, 'Expected 5s of fully visible text, measured ' + readMs + 'ms')
     assert(await p.evaluate(() => stats.nameFirst && stats.taglineRising))
     assert.equal(await p.locator('.sfa-end h2').innerText(), 'Saifi Aluminium Industries')
     assert.equal(await p.locator('.sfa-tagline').innerText(), 'Engineering the Future of Aluminium')

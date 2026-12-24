@@ -11,6 +11,7 @@ export function ribbons(uniforms) {
     blending: T.AdditiveBlending,
     vertexShader: `
  uniform float time,distance,aspect;
+ uniform vec2 framing;
  varying vec3 tex;
  vec3 point(float z,float i){
  float s=distance+z;
@@ -19,7 +20,7 @@ export function ribbons(uniforms) {
  float h=1.75*sin(.038*s)+1.17*sin(.069*s-.4);
  float a=smoothstep(220.,330.,s);
  float bank=smoothstep(70.,124.,s)*(1.-smoothstep(150.,210.,s));
- float w=min(1.,aspect*1.3);
+ float w=min(1.,framing.x*1.3);
  x+=w*(i*.76+1.03*sin(s*.139+i*.48)+bank*2.*cos(s*.094+i*.5));
  float y=h+1.81+.4*sin(.14*s+i*.81)+i*.14+bank*9.8;
  y+=a*64.;
@@ -46,7 +47,7 @@ export function ribbons(uniforms) {
  vec2 dir=(q.xy/q.w-p.xy/p.w)*vec2(aspect,1.);
  vec2 norm=normalize(vec2(-dir.y,dir.x)+vec2(.000001));
  float width=mix(.015+min(.13,.74/z),.048,smoothstep(18.5,21.,time));
- p.xy+=norm/vec2(aspect,1.)*width*position.x*2.*p.w;
+ p.xy+=norm/vec2(aspect,1.)*width*position.x*2.*p.w*framing.y;
  tex=vec3(position.x*2.,t,i);
  gl_Position=p;
  }`,

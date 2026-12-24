@@ -15,12 +15,14 @@ export default function Hero({ Logo, Nav, enquire }) {
   return (
     <section ref={root} id="home" aria-label="The Journey of Aluminium" data-mode={mode}>
       <div className="sfa-screen">
-        <picture>
-          <source media="(orientation:portrait)" srcSet="/flight-portrait.webp" />
-          <img className="sfa-sky" fetchPriority="high" src="/flight.webp" alt="" />
-        </picture>
-        <div className="sfa-night" aria-hidden="true" />
-        <div aria-hidden="true" ref={canvas} className="sfa-film" />
+        <div className="sfa-opening" aria-hidden="true">
+          <picture>
+            <source media="(max-aspect-ratio: 21/25)" srcSet="/flight-portrait.webp" />
+            <img className="sfa-sky" fetchPriority="high" src="/flight.webp" alt="" />
+          </picture>
+          <div className="sfa-night" />
+          <div ref={canvas} className="sfa-film" />
+        </div>
         <img className="sfa-symbol" src={images.symbol} alt="Saifi" />
         <div className="sfa-wrap sfa-layout">
           <header>
@@ -45,7 +47,7 @@ export default function Hero({ Logo, Nav, enquire }) {
           <div className="sfa-stage">
             {content.hero.slice(0, 4).map((s, i) => (
               <div key={s} className="sfa-chapter">
-                <div className="sfa-kicker">{content.name}</div>
+                {i === 0 && <div className="sfa-kicker">{content.name}</div>}
                 {i === 0 ? <h1>{s}</h1> : i === 3 ? <p>{s}</p> : <h2>{s}</h2>}
               </div>
             ))}

@@ -1,3 +1,4 @@
+.sfa-opening,
 .sfa-film,
 .sfa-night {
   position: absolute;
@@ -7,7 +8,7 @@
 }
 .sfa-film canvas {
   opacity: 0;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.18s ease;
 }
 .sfa-film[data-engine='webgl'] canvas {
   opacity: 1;
@@ -19,8 +20,31 @@
 #home[data-mode='static'] .sfa-night {
   display: none;
 }
+.sfa-opening,
 .sfa-sky {
   transform-origin: 50% 66%;
+}
+/* The poster and the canvas share one continuous camera push through the handoff. */
+@media (prefers-reduced-motion: no-preference) {
+  .sfa-stage {
+    animation-delay: 0s;
+  }
+  .sfa-opening {
+    animation: sfa-departure 8s ease-in-out;
+    animation-play-state: var(--sfa-opening-state, running);
+  }
+  @keyframes sfa-departure {
+    0% {
+      scale: 1;
+      animation-timing-function: ease-out;
+    }
+    38% {
+      scale: 1.075;
+    }
+    100% {
+      scale: 1;
+    }
+  }
 }
 .sfa-navigation a {
   overflow-wrap: anywhere;

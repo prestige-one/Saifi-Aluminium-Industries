@@ -99,6 +99,7 @@
   color: #626970;
 }
 .sfa-phone {
+  position: relative;
   display: grid;
   grid-template-columns: 108px minmax(0, 1fr);
   gap: 8px;
@@ -111,7 +112,7 @@
   font-size: 14px;
   font-weight: 550;
 }
-.sfa-dial img {
+.sfa-dial-picker img {
   width: 23px;
   height: auto;
   aspect-ratio: 4/3;
@@ -127,12 +128,54 @@
   border-width: 0 1.5px 1.5px 0;
   transform: translateY(-2px) rotate(45deg);
 }
-.sfa-field .sfa-dial select {
+.sfa-field .sfa-dial-picker select[hidden] {
+  display: none;
+}
+.sfa-dial[aria-expanded='true']:after {
+  transform: translateY(2px) rotate(225deg);
+}
+.sfa-dial-options {
   position: absolute;
-  inset: 0;
-  height: 100%;
-  opacity: 0;
-  padding: 0;
+  z-index: 2;
+  inset: calc(100% + 6px) 0 auto;
+  max-height: min(258px, var(--sfa-list-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid #cbd1d6;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 10px 28px #0c172424;
+  scrollbar-width: thin;
+  list-style: none;
+  font-size: 14px;
+  color: #151c24;
+}
+.sfa-dial-picker[data-above='true'] .sfa-dial-options {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.sfa-dial-options li {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 9px 10px;
+  min-height: 42px;
+  border-radius: 4px;
+  align-items: center;
+  cursor: pointer;
+}
+.sfa-dial-options li[aria-selected='true'] {
+  font-weight: 600;
+  box-shadow: inset 3px 0 var(--g);
+}
+.sfa-dial-options li:is(:hover, [data-active='true']) {
+  background: #eef1f4;
+}
+.sfa-dial-code {
+  color: #495661;
+  font-variant-numeric: tabular-nums;
 }
 .sfa-field [aria-invalid='true'] {
   border-color: #bd242d;
@@ -144,7 +187,10 @@
   margin-top: 6px;
 }
 .sfa-modal .sfa-primary {
+  display: flex;
+  width: fit-content;
   min-width: calc(50% - 8px);
+  margin-inline: auto;
 }
 .sfa-modal button:disabled {
   opacity: 0.6;
