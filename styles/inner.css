@@ -1,0 +1,99 @@
+.sfa-inner-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: max(500px, 28vw);
+  background: #111b2a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+.sfa-inner-banner:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #060e1e87, transparent 38%),
+    linear-gradient(90deg, #080f214d, #080f2161 40%, transparent 52%);
+}
+.sfa-inner-shot {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.sfa-inner-banner header {
+  height: 96px;
+  width: min(1276px, 90%);
+}
+.sfa-inner-banner nav a[aria-current='page'] {
+  position: relative;
+}
+.sfa-inner-banner nav a[aria-current='page']:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -12px;
+  width: 100%;
+  height: 2px;
+  background: var(--g);
+}
+.sfa-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 56px;
+}
+.sfa-title small {
+  letter-spacing: 0.25em;
+  font-size: 12px;
+}
+.sfa-title small:before {
+  width: 36px;
+}
+.sfa-title h1 {
+  font-size: clamp(44px, 4.6vw, 58px);
+  line-height: 1.045;
+  letter-spacing: -0.043em;
+  margin-top: 20px;
+  text-shadow: 0 2px 16px #0c101c3a;
+}
+.sfa-inner-content {
+  --space: clamp(56px, 4.5vw + 38px, 100px);
+}
+.sfa-inner-content + footer .sfa-final {
+  padding-block: clamp(76px, 5vw + 44px, 116px);
+}
+@media (max-width: 800px) {
+  .sfa-inner-banner {
+    height: 390px;
+  }
+  .sfa-inner-banner:before {
+    background: linear-gradient(180deg, #060e1e87, transparent 35%, #080f2166 59%, transparent 71%);
+  }
+  .sfa-inner-shot {
+    object-position: 49% center;
+  }
+  .sfa-inner-banner header {
+    height: 74px;
+  }
+  .sfa-title {
+    padding-bottom: 70px;
+  }
+  .sfa-title h1 {
+    font-size: clamp(27px, 8.2vw, 44px);
+    margin-top: 12px;
+  }
+  .sfa-title small {
+    font-size: 10px;
+  }
+  .sfa-inner-banner ~ footer .sfa-foot nav {
+    font-size: 12px;
+    gap: 14px;
+  }
+  .sfa-inner-banner ~ footer .sfa-foot {
+    gap: 23px;
+  }
+}

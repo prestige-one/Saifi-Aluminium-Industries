@@ -1,0 +1,424 @@
+.sfa-story {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(36px, 5.15vw, 74px);
+}
+.sfa-story h2 {
+  margin: 0 0 23px;
+}
+.sfa-story figure {
+  position: relative;
+}
+.sfa-story img {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  object-position: 47% 60%;
+}
+.sfa-story p {
+  max-width: none;
+}
+.sfa-story p + p {
+  margin-top: 13px;
+}
+.sfa-story p:first-of-type {
+  font-weight: 500;
+  color: #25282c;
+  font-size: 18px;
+  line-height: 1.44;
+}
+.sfa-about-vision {
+  background: #f1f2f3;
+}
+.sfa-goals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;
+  column-gap: 26px;
+  min-height: 412px;
+}
+.sfa-aim {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 13px;
+  color: #fff;
+  background: #080e14;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: 1fr auto;
+  grid-template-rows: subgrid;
+  padding: 32px 36px 34px;
+}
+/* Both cards share one image. Clip each half just inside the centre seam. */
+.sfa-aim img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -2;
+  width: 200.2%;
+  height: auto;
+  mask-image: linear-gradient(#000 87%, transparent);
+}
+.sfa-aim + .sfa-aim img {
+  left: auto;
+  right: 0;
+}
+.sfa-aim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(transparent 20%, #09101814 34%, #07101a4a 46%, #060e18db 69%, #080e14),
+    linear-gradient(70deg, #09131c77, transparent 65%);
+}
+.sfa-aim h2 {
+  align-self: end;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 13px;
+  font-size: 35px;
+}
+.sfa-aim h2::before {
+  content: '';
+  width: 30px;
+  height: 2px;
+  background: var(--g);
+}
+.sfa-aim p {
+  max-width: none;
+  color: #f1f3f5;
+  line-height: 1.52;
+  font-size: 16px;
+  letter-spacing: -0.005em;
+}
+@media (max-width: 1150px) {
+  .sfa-goals {
+    min-height: 382px;
+  }
+  .sfa-aim {
+    padding: 25px;
+  }
+  .sfa-aim p {
+    font-size: 15px;
+  }
+  .sfa-aim::after {
+    background: linear-gradient(transparent 20%, #080e143b 36%, #080e14ef 62%, #080e14 72%);
+  }
+}
+.sfa-craft {
+  background: linear-gradient(125deg, #0b0f15, #121821 43%, #0a0d11);
+  color: white;
+  overflow: hidden;
+}
+.sfa-precise {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.sfa-plan {
+  width: 125%;
+  height: auto;
+  margin-left: -15%;
+  /* Let the blueprint extend into the padding while keeping the copy inset. */
+  margin-block: calc(-0.65 * var(--space));
+  mask-image:
+    linear-gradient(90deg, transparent, #000 20%, #000 78%, transparent 98%),
+    linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+
+.sfa-belief {
+  padding-left: 50px;
+}
+.sfa-belief h2 {
+  max-width: 100%;
+  margin-top: 20px;
+}
+.sfa-belief p {
+  color: #d2d7dc;
+  max-width: 53ch;
+}
+
+@media (min-width: 460px) and (max-width: 800px) {
+  .sfa-aim::after {
+    background: linear-gradient(transparent 30%, #080e1436 44%, #080e14ef 75%, #080e14 93%);
+  }
+}
+@media (max-width: 800px) {
+  .sfa-story,
+  .sfa-precise {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .sfa-story img {
+    position: static;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .sfa-story figure {
+    aspect-ratio: 1.65;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .sfa-story p:first-of-type {
+    font-size: 16px;
+  }
+  .sfa-story h2 {
+    margin-bottom: 16px;
+  }
+  .sfa-goals {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 0;
+  }
+  .sfa-aim {
+    display: block;
+    padding: max(170px, 44vw) clamp(21px, 5.4vw, 32px) 23px;
+    border-radius: 11px;
+  }
+  .sfa-aim h2 {
+    font-size: 28px;
+    margin-bottom: 11px;
+    gap: 10px;
+  }
+  .sfa-aim h2::before {
+    width: 24px;
+  }
+  .sfa-aim p {
+    line-height: 1.5;
+  }
+  .sfa-plan {
+    margin: calc(-0.5 * var(--space)) 0 0;
+    width: 125%;
+  }
+  .sfa-precise {
+    gap: 24px;
+  }
+  .sfa-belief {
+    padding: 0;
+  }
+  .sfa-belief h2 {
+    margin: 14px 0;
+  }
+}
+
+.sfa-lineage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 46% 85% at 20% 40%, #2f3944 0, #19212b 48%, transparent 93%),
+    linear-gradient(115deg, #0a0e13, #121a22 68%, #0a0e12);
+  color: #fff;
+}
+.sfa-lineage > svg {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  width: 57%;
+  height: auto;
+  mask-image: linear-gradient(90deg, black, transparent 90%);
+}
+.sfa-origin {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.sfa-rooted {
+  padding-left: 48px;
+}
+.sfa-rooted p {
+  color: #d2d7dc;
+  max-width: 50ch;
+}
+.sfa-rooted h2 {
+  max-width: none;
+  font-size: clamp(28px, 2.85vw, 42px);
+  margin: 20px 0 16px;
+}
+.sfa-year {
+  font-size: min(15.85vw, 230px);
+  letter-spacing: -0.041em;
+  font-weight: 600;
+  line-height: 1.06;
+  margin-left: -0.025em;
+  background:
+    repeating-linear-gradient(178deg, #f9fbfd1c 0 1px, #15181e15 1px 1.65px, transparent 1.65px 2.6px),
+    linear-gradient(
+      116deg,
+      #77828e 3%,
+      #f6f7f8 22%,
+      #99a1a9 36%,
+      #e2e5e8 45%,
+      #fff 51%,
+      #7d858e 72%,
+      #f4f8f9 86%,
+      #a4afb8 96%
+    );
+  color: transparent;
+  background-clip: text;
+  -webkit-text-stroke: 0.7px #fff9;
+  filter: drop-shadow(0 2px #424951) drop-shadow(0 6px 6px #040a11aa);
+}
+.sfa-core h2 {
+  margin: 0 0 38px;
+}
+.sfa-four {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 -27px;
+}
+.sfa-four article {
+  padding-inline: 27px;
+}
+.sfa-four article + article {
+  border-left: 1px solid #d7dbde;
+}
+.sfa-four h3 {
+  margin: 18px 0 11px;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.sfa-four p {
+  font-size: 15px;
+}
+.sfa-letter {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  align-items: center;
+  column-gap: clamp(36px, 5.7vw, 82px);
+}
+.sfa-letter h2 {
+  margin: 0;
+  max-width: none;
+  line-height: 1.2;
+}
+.sfa-words {
+  font-size: clamp(23px, 2.04vw, 30px);
+  line-height: 1.28;
+  letter-spacing: -0.029em;
+  font-weight: 500;
+  text-wrap: pretty;
+  margin: 24px 0;
+}
+.sfa-sign {
+  font-size: 15px;
+  font-weight: 600;
+  color: #50555a;
+  letter-spacing: -0.01em;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.sfa-sign:before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: #969ca3;
+}
+.sfa-letter figure {
+  aspect-ratio: 1.76;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.sfa-letter img {
+  object-position: center 36%;
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .sfa-four {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 32px;
+  }
+  .sfa-four article:nth-child(3) {
+    border: 0;
+  }
+  .sfa-letter figure {
+    height: 100%;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: auto;
+    position: relative;
+  }
+  .sfa-letter img {
+    position: absolute;
+    inset: 0;
+  }
+  .sfa-rooted {
+    padding-left: 24px;
+  }
+}
+@media (max-width: 800px) {
+  .sfa-origin {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .sfa-year {
+    font-size: min(36vw, 220px);
+    line-height: 0.88;
+    text-align: center;
+  }
+  .sfa-lineage > svg {
+    width: 135%;
+    mask-image: linear-gradient(0deg, transparent, #111);
+  }
+  .sfa-rooted {
+    padding: 0;
+  }
+  .sfa-rooted h2 {
+    font-size: clamp(24px, 7.2vw, 30px);
+    margin-top: 14px;
+  }
+  .sfa-four {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 0;
+  }
+  .sfa-four article {
+    padding: 0;
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    column-gap: 16px;
+  }
+  .sfa-four article + article {
+    padding-top: 20px;
+    border: none;
+    border-top: 1px solid #d7dbde;
+  }
+  .sfa-four svg {
+    grid-row: 1/3;
+    width: 38px;
+    height: 38px;
+  }
+  .sfa-four p {
+    grid-column: 2;
+    font-size: 14px;
+  }
+  .sfa-four h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+  }
+  .sfa-core h2 {
+    margin-bottom: 26px;
+  }
+  .sfa-letter {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .sfa-words {
+    font-size: 22px;
+    margin: 19px 0;
+  }
+  .sfa-sign {
+    font-size: 14px;
+  }
+  .sfa-letter figure {
+    border-radius: 10px;
+  }
+}

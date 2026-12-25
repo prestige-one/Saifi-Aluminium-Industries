@@ -1,22 +1,21 @@
 import { useEffect, useState } from 'react'
 
-export default function BackToTop() {
+export default function BackToTop({ target }) {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const hero = document.getElementById('home')
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.intersectionRatio < 0.1),
-      { threshold: 0.1 },
-    )
+    const hero = document.getElementById(target)
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio < 0.1), {
+      threshold: 0.1,
+    })
     observer.observe(hero)
     return () => observer.disconnect()
-  }, [])
+  }, [target])
 
   return (
     <a
       className="sfa-primary sfa-back-top"
-      href="#home"
+      href={'#' + target}
       aria-label="Back to top"
       data-visible={visible}
     >

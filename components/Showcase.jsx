@@ -38,7 +38,13 @@ export default function Showcase({ section, industry = false, blocked }) {
               </button>
             ))}
           </div>
-          <Placeholder className="sfa-link">{cta}</Placeholder>
+          {section.href ? (
+            <a className="sfa-link" href={section.href}>
+              {cta}
+            </a>
+          ) : (
+            <Placeholder className="sfa-link">{cta}</Placeholder>
+          )}
         </div>
         <figure className="sfa-visual">
           <img

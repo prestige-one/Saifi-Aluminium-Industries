@@ -7,7 +7,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "preview": "next start -H 127.0.0.1 -p 3187",
-    "test": "node tests/enquiries.cjs && node tests/home.cjs && node tests/startup.cjs && node tests/journey.cjs && node tests/scroll.cjs",
+    "test": "node tests/enquiries.cjs && node tests/home.cjs && node tests/startup.cjs && node tests/journey.cjs && node tests/scroll.cjs && node tests/about.cjs && node tests/products.cjs",
     "format": "prettier --no-semi --single-quote --print-width 105 --write app components styles tests next.config.mjs"
   },
   "dependencies": {

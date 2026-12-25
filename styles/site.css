@@ -103,7 +103,7 @@
     }
   }
 }
-.sfa-navigation a {
+.sfa-navigation > :is(a, span) {
   overflow-wrap: anywhere;
 }
 

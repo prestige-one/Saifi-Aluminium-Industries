@@ -1,0 +1,37 @@
+<svg width="800" height="468" viewBox="0 0 800 468" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path id="sfa-mark" d="M142.149 89.591L142.149 0.000L4.179 79.352L83.384 125.428ZM154.696 351.198L154.696 438.998L294.757 359.560L219.500 315.661ZM154.694 89.547L154.694 0.000L296.846 84.430L296.846 171.418ZM163.063 267.262L163.063 179.784L296.853 259.543L296.853 347.021ZM137.974 173.921L137.974 259.212L4.184 181.447L4.184 96.156ZM0.000 357.327L0.000 267.996L142.929 352.222L142.929 439.001ZM54.364 255.033L0.012 255.033L54.364 288.480ZM242.482 183.957L296.835 183.957L242.482 150.510Z"/>
+<linearGradient id="sfa-silver" x1=".06" y1=".9" x2=".93" y2=".24">
+<stop stop-color="#595f63"/><stop offset=".26" stop-color="#bfc6cb"/><stop offset=".44" stop-color="#fafafa"/><stop offset=".7" stop-color="#a6acb3"/><stop offset=".94" stop-color="#e4e8ed"/></linearGradient>
+<linearGradient id="sfa-side" x1="0" y1="0" x2=".86" y2=".38"><stop stop-color="#bba16b"/><stop offset=".27" stop-color="#33383b"/><stop offset=".61" stop-color="#6e6455"/><stop offset=".87" stop-color="#292929"/><stop offset="1" stop-color="#b28c3e"/></linearGradient>
+<radialGradient id="sfa-bloom"><stop stop-color="#8799ac" stop-opacity=".28"/><stop offset="1" stop-color="#69777e" stop-opacity="0"/></radialGradient>
+<pattern id="sfa-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#becfe0" stroke-opacity=".14" fill="none"/></pattern>
+<pattern id="sfa-grain" width="6" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-29)"><path d="M0 .6H6 M0 2.5H6" stroke="#3c3c3c" stroke-width=".55" opacity=".28"/><path d="M0 3.4H6" stroke="#fff" stroke-width=".9" opacity=".6"/></pattern>
+<g id="sfa-plus" stroke="#e7c66e" stroke-width="1.1"><path d="M0 -5V5M-5 0H5"/></g>
+</defs>
+<ellipse cx="395" cy="219" rx="377" ry="274" fill="url(#sfa-bloom)"/>
+<path d="M0 0H800V468H0Z" fill="url(#sfa-grid)"/>
+<g fill="none" stroke="#92a7b8" stroke-width=".8" opacity=".6">
+<circle cx="400" cy="234" r="171"/><circle cx="400" cy="234" r="211" stroke-dasharray="3 6"/>
+<path d="M40 234H760M400 -12V490M290 27V436M510 27V436M115 71H689M115 397H689"/>
+<path d="M40 29L760 439M40 439L760 29M40 125L667 484M133 -16L760 343M40 345L667 -14M133 482L760 123" stroke-dasharray="7 4"/>
+</g>
+<g fill="none" stroke="#e7c66e" stroke-width=".9" opacity=".8">
+<path d="M290 31V54M510 31V54M290 43H510M286 47l8 -8M506 47l8 -8M568 71V397M553 71H585M553 397H585M564 75l8 -8M564 401l8 -8"/>
+<path d="M111 333L679 8M122 13L682 334" opacity=".55"/>
+</g>
+<use href="#sfa-plus" x="290" y="71"/><use href="#sfa-plus" x="510" y="71"/><use href="#sfa-plus" x="290" y="397"/><use href="#sfa-plus" x="510" y="397"/>
+<use href="#sfa-plus" x="193" y="234"/><use href="#sfa-plus" x="607" y="234"/>
+<g transform="translate(290 71) scale(.742)">
+<g fill="url(#sfa-side)" stroke="#383d43" stroke-width=".5"><use href="#sfa-mark" x="16" y="7.84"/><use href="#sfa-mark" x="15" y="7.35"/><use href="#sfa-mark" x="14" y="6.86"/><use href="#sfa-mark" x="13" y="6.37"/><use href="#sfa-mark" x="12" y="5.88"/><use href="#sfa-mark" x="11" y="5.39"/><use href="#sfa-mark" x="10" y="4.9"/><use href="#sfa-mark" x="9" y="4.41"/><use href="#sfa-mark" x="8" y="3.92"/><use href="#sfa-mark" x="7" y="3.43"/><use href="#sfa-mark" x="6" y="2.94"/><use href="#sfa-mark" x="5" y="2.45"/><use href="#sfa-mark" x="4" y="1.96"/><use href="#sfa-mark" x="3" y="1.47"/><use href="#sfa-mark" x="2" y="0.98"/><use href="#sfa-mark" x="1" y="0.49"/></g>
+<path d="M142.149 89.591L142.149 0.000L4.179 79.352L83.384 125.428Z" fill="url(#sfa-silver)" stroke="#f4f6f7" stroke-width="0.85" opacity="1"/>
+<path d="M154.696 351.198L154.696 438.998L294.757 359.560L219.500 315.661Z" fill="url(#sfa-silver)" stroke="#f4f6f7" stroke-width="0.85" opacity="0.95"/>
+<path d="M154.694 89.547L154.694 0.000L296.846 84.430L296.846 171.418Z" fill="url(#sfa-silver)" stroke="#f4f6f7" stroke-width="0.85" opacity="0.83"/>
+<path d="M163.063 267.262L163.063 179.784L296.853 259.543L296.853 347.021Z" fill="url(#sfa-silver)" stroke="#f4f6f7" stroke-width="0.85" opacity="0.94"/>
+<path d="M137.974 173.921L137.974 259.212L4.184 181.447L4.184 96.156Z" fill="url(#sfa-silver)" stroke="#f4f6f7" stroke-width="0.85" opacity="0.86"/>
+<path d="M0.000 357.327L0.000 267.996L142.929 352.222L142.929 439.001Z" fill="url(#sfa-silver)" stroke="#f4f6f7" stroke-width="0.85" opacity="1"/>
+<path d="M54.364 255.033L0.012 255.033L54.364 288.480Z" fill="url(#sfa-silver)" stroke="#f4f6f7" stroke-width="0.85" opacity="0.9"/>
+<path d="M242.482 183.957L296.835 183.957L242.482 150.510Z" fill="url(#sfa-silver)" stroke="#f4f6f7" stroke-width="0.85" opacity="0.82"/>
+<use href="#sfa-mark" fill="url(#sfa-grain)"/>
+<path d="M4 80L142 0M155 0L296 84M163 180L296 259M0 268L143 352" stroke="#ffe3a1" stroke-width="1.5"/>
+</g></svg>

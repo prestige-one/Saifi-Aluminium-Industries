@@ -79,7 +79,7 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
           document.querySelector('.sfa-symbol').style.opacity === '1',
       ),
     )
-    await p.locator('.sfa-end a[href="#"]').evaluate((el) => el.click())
+    assert.equal(await p.locator('.sfa-end a').getAttribute('href'), '/aluminium-products')
     assert.equal(await p.evaluate(() => scrollY), 0)
     assert.equal(await p.locator('dialog[open]').count(), 0)
     await p.mouse.wheel(0, -480)

@@ -1,14 +1,11 @@
 import images from './images'
-import Placeholder from './Placeholder'
 import content from './content.json'
 import React, { useRef, useState } from 'react'
 import { useJourney } from './journey'
 import OpeningTrails from './OpeningTrails'
-const mainLinks = [1, 2, 3, 4, 5]
-const mobileLinks = [0, ...mainLinks, 7]
-export default function Hero({ Logo, Nav, enquire }) {
-  const menu = useRef(null),
-    root = useRef(null),
+import { Header } from './SiteFrame'
+export default function Hero({ enquire }) {
+  const root = useRef(null),
     canvas = useRef(null)
   const [paused, pause] = useState(false)
   const [mode, setMode] = useState('static')
@@ -41,25 +38,7 @@ export default function Hero({ Logo, Nav, enquire }) {
         </div>
         <img className="sfa-symbol" src={images.symbol} alt="Saifi" />
         <div className="sfa-wrap sfa-layout">
-          <header>
-            <Logo />
-            <nav>
-              <Nav items={mainLinks} />
-            </nav>
-            <div className="sfa-right">
-              <button className="sfa-outline" onClick={enquire}>
-                Business Enquiries
-              </button>
-              <button
-                className="sfa-menu"
-                aria-label="Open menu"
-                onClick={() => menu.current.showModal()}
-              >
-                <i />
-                <i />
-              </button>
-            </div>
-          </header>
+          <Header />
           <div className="sfa-stage">
             {content.hero.slice(0, 4).map((s, i) => (
               <div key={s} className="sfa-chapter">
@@ -72,7 +51,9 @@ export default function Hero({ Logo, Nav, enquire }) {
             <h2>{content.name}</h2>
             <p className="sfa-tagline">{content.hero[4]}</p>
             <div className="sfa-actions">
-              <Placeholder className="sfa-primary">Explore Our Solutions</Placeholder>
+              <a className="sfa-primary" href={content.products.href}>
+                Explore Our Solutions
+              </a>
               <button className="sfa-outline" onClick={enquire}>
                 Get in Touch
               </button>
@@ -111,10 +92,6 @@ export default function Hero({ Logo, Nav, enquire }) {
           </div>
         </div>
       </div>
-      <dialog ref={menu} className="sfa-navigation">
-        <button onClick={() => menu.current.close()}>Close</button>
-        <Nav items={mobileLinks} close={() => menu.current.close()} />
-      </dialog>
     </section>
   )
 }
