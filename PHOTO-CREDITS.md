@@ -1,9 +1,10 @@
-# About Us and Aluminium Extrusions
+# About Us
 
-These stock photographs illustrate fabrication and architectural applications. They do not depict Saifi staff or completed projects. Both are available for commercial use under the [Unsplash License](https://unsplash.com/license).
+The aluminium extrusion line was generated with OpenAI ImageGen for this website. It illustrates a fictional factory interior. The two responsive image files are `extrusion-line.webp` and `extrusion-line-small.webp`.
 
-- About Us uses [Alina Belogolova’s workshop photo](https://unsplash.com/photos/welder-working-on-a-piece-of-metal-in-a-factory-gdUVDBVxJ98) taken with a Sony ILCE-7M2. The local file is `welding.webp`.
-- Aluminium Extrusions uses [Zulfugar Karimov’s photo of exterior metal louvers](https://unsplash.com/photos/modern-building-facade-with-metal-beams-and-glass-windows-ZIzzFDL0bLY) taken with a Sony ILCE-6400. The local file is `louvers.webp`.
+# Aluminium Extrusions
+
+Aluminium Extrusions uses [Zulfugar Karimov’s photo of exterior metal louvers](https://unsplash.com/photos/modern-building-facade-with-metal-beams-and-glass-windows-ZIzzFDL0bLY) taken with a Sony ILCE-6400. The local file is `louvers.webp`. The photo is available under the [Unsplash License](https://unsplash.com/license).
 
 # Industrial Aluminium Solutions and Industrial Engineering
 

@@ -57,11 +57,14 @@ export default function Home() {
           <div className="sfa-wrap sfa-intro">
             <figure>
               <img
-                src={images.welding}
+                src={images['extrusion-line']}
+                srcSet={`${images['extrusion-line-small']} 800w, ${images['extrusion-line']} 1440w`}
+                sizes="(max-width: 800px) 90vw, (max-width: 1100px) 700px, (max-width: 1600px) 45vw, 720px"
                 loading="lazy"
-                width="1200"
-                height="800"
-                alt="Welder joining metal components at a workshop bench"
+                decoding="async"
+                width="1440"
+                height="1080"
+                alt="Aluminium profiles on a roller conveyor inside an extrusion factory"
               />
             </figure>
             <div>
