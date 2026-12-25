@@ -2,7 +2,8 @@
 // accumulating work. The HTML timeline and all controls remain independent.
 export function renderer(host) {
   const root = host.closest('#home')
-  const sky = root.querySelector('.sfa-sky')
+  const poster = root.querySelector('.sfa-poster')
+  const clip = poster.querySelector('video')
   const night = root.querySelector('.sfa-night')
   let worker,
     canvas,
@@ -15,7 +16,6 @@ export function renderer(host) {
     reduce = false,
     closed = false
   let sent = 0,
-    takeoff = null,
     lag = 0,
     level = 0
   function measure() {
@@ -42,30 +42,13 @@ export function renderer(host) {
     const fade = Math.min(1, Math.max(0, (t - 11.5) / 5))
     night.style.opacity = fade * fade * (3 - 2 * fade)
     if (host.dataset.engine === 'light')
-      sky.style.transform = 'scale(' + (1 + 0.008 * Math.min(17, t)) + ')'
-  }
-  // Start on the exact poster frame, even if loading took several seconds.
-  // Ease into flight after the crossfade and recover the timeline before nightfall.
-  function alignOpening(message) {
-    if (takeoff === null && pose.t >= 7) return
-    const elapsed = pose.t - (takeoff ?? pose.t) - 0.18
-    if (elapsed >= 5) {
-      takeoff = null
-      return
-    }
-    const ramp = Math.min(1, Math.max(0, elapsed / 0.4))
-    const travel = ramp < 1 ? 0.2 * ramp * ramp : elapsed - 0.2
-    const p = Math.max(0, elapsed / 5)
-    message.t = travel + (pose.t - travel) * p * p * (3 - 2 * p)
-    message.x *= ramp
-    message.y *= ramp
+      poster.style.transform = 'scale(' + (1 + 0.008 * Math.min(17, t)) + ')'
   }
   function send(first = false) {
     busy = true
     pending = false
     sent = performance.now()
     const message = { ...pose, size, reduce }
-    if (!ready || takeoff !== null) alignOpening(message)
     size = undefined
     reduce = false
     if (first) {
@@ -81,9 +64,9 @@ export function renderer(host) {
     const cost = performance.now() - sent
     if (!ready) {
       ready = true
-      if (pose.t < 7) takeoff = pose.t
       clearTimeout(timeout)
       host.dataset.engine = 'webgl'
+      timeout = setTimeout(() => clip.pause(), 180)
     } else if (!document.hidden) {
       lag = cost > 43 ? lag + 1 : Math.max(0, lag - 1)
       if (lag >= 8) {
@@ -120,6 +103,12 @@ export function renderer(host) {
     }
   }
   return {
+    get loading() {
+      return !!worker && !ready
+    },
+    get lightweight() {
+      return host.dataset.engine === 'light'
+    },
     draw(t, x, y) {
       pose = { t, x, y }
       if (!ready || !worker) backdrop()
@@ -136,7 +125,7 @@ export function renderer(host) {
       closed = true
       stop()
       delete host.dataset.engine
-      sky.style.transform = ''
+      poster.style.transform = ''
       night.style.opacity = ''
     },
   }

@@ -12,7 +12,7 @@ const ranges = [
   [24.66, 28],
 ]
 
-// Ease only autoplay while the paragraph is fully visible. Scrubbing stays direct.
+// The reading interval affects autoplay only. Scrubbing stays direct.
 function playbackRate(time) {
   const [start, end] = ranges[3]
   const edge = Math.min(time - (start + fadeIn), end - fadeOut - time)
@@ -37,6 +37,9 @@ export function useJourney(root, canvas, paused, setMode) {
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     if (motion.matches) return
     const model = renderer(c)
+    const clip = el.querySelector('.sfa-dune-intro')
+    let followClip = true
+    let lastClipTime = 0
     const symbol = el.querySelector('.sfa-symbol')
     const titles = el.querySelectorAll('.sfa-chapter'),
       bar = el.querySelector('.sfa-track i'),
@@ -50,7 +53,7 @@ export function useJourney(root, canvas, paused, setMode) {
       halt = paused,
       dead = false,
       wait = 0,
-      time = 0,
+      time = clip.currentTime,
       x = 0,
       y = 0,
       tx = 0,
@@ -71,7 +74,9 @@ export function useJourney(root, canvas, paused, setMode) {
       node.setAttribute('aria-hidden', String(!opacity))
     }
     function show() {
-      model.draw(time, x, y)
+      if (model.loading) lastClipTime = time
+      const parallax = clamp((time - lastClipTime) / 0.6)
+      model.draw(time, x * parallax, y * parallax)
       const r = clamp((time - 23.66) / 1.69)
       const settle = r * r * r * (r * (6 * r - 15) + 10)
       if (time >= 23.22 || symbol.style.opacity !== '0') {
@@ -124,7 +129,15 @@ export function useJourney(root, canvas, paused, setMode) {
         time += boost
         boost = 0
       }
-      const autoplay = halt || now < wait || boost < 0 ? 0 : dt * playbackRate(time)
+      // The silent intro uses the same 30 fps camera path as the worker. Follow the
+      // decoded clip instead of the network clock, including when playback stalls.
+      let autoplay = 0
+      if (!halt && now >= wait && boost >= 0) {
+        if (model.loading && followClip) {
+          const mediaTime = clip.ended ? clip.duration - 1 / 30 : clip.currentTime
+          autoplay = Math.max(0, mediaTime - time)
+        } else autoplay = dt * playbackRate(time)
+      }
       if (extra || autoplay) time = Math.max(0, Math.min(26, time + autoplay + extra))
       else {
         if (!halt && time < 26) raf = requestAnimationFrame(frame)
@@ -151,18 +164,24 @@ export function useJourney(root, canvas, paused, setMode) {
         (time < 26 || boost < 0)
       ) {
         screen.style.removeProperty('--sfa-opening-state')
+        if (followClip && clip.paused && !clip.ended && (model.loading || model.lightweight)) {
+          clip.play().catch(() => {}) // Blocked autoplay keeps the animated poster.
+        }
         if (!raf) {
           last = 0
           raf = requestAnimationFrame(frame)
         }
       } else {
         screen.style.setProperty('--sfa-opening-state', 'paused')
+        clip.pause()
         cancelAnimationFrame(raf)
         raf = 0
         boost = 0
       }
     }
     function seek(pixels) {
+      followClip = false
+      clip.pause()
       if (time >= 26 && pixels < 0) {
         tagline.getAnimations().forEach((animation) => animation.cancel())
         time = 25.999
@@ -179,6 +198,8 @@ export function useJourney(root, canvas, paused, setMode) {
       sync()
     }
     function jump(value, skipIntro = false) {
+      followClip = false
+      clip.pause()
       tagline.getAnimations().forEach((animation) => animation.cancel())
       time = value
       boost = 0

@@ -1,4 +1,5 @@
 .sfa-opening,
+.sfa-poster,
 .sfa-film,
 .sfa-night {
   position: absolute;
@@ -21,25 +22,81 @@
   display: none;
 }
 .sfa-opening,
-.sfa-sky {
+.sfa-poster {
   transform-origin: 50% 66%;
+}
+.sfa-glints,
+.sfa-dune-intro {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  object-fit: cover;
+  display: none;
 }
 /* The poster and the canvas share one continuous camera push through the handoff. */
 @media (prefers-reduced-motion: no-preference) {
+  .sfa-dune-intro {
+    display: block;
+  }
   .sfa-stage {
     animation-delay: 0s;
   }
   .sfa-opening {
-    animation: sfa-departure 8s ease-in-out;
+    animation: sfa-departure 10s ease-in-out;
     animation-play-state: var(--sfa-opening-state, running);
+  }
+  @supports (offset-path: path('M0 0 L1 1')) {
+    .sfa-glints-wide {
+      display: block;
+    }
+    @media (max-aspect-ratio: 21/25) {
+      .sfa-glints-wide {
+        display: none;
+      }
+      .sfa-glints-portrait {
+        display: block;
+      }
+    }
+  }
+  .sfa-glints ellipse {
+    animation: sfa-trace 1.35s cubic-bezier(0.22, 0.52, 0.47, 0.94) 10 both;
+    animation-play-state: var(--sfa-opening-state, running);
+  }
+  .sfa-opening:has(.sfa-film[data-engine='webgl']) .sfa-poster {
+    visibility: hidden;
+    transition: visibility 0s 0.18s;
+  }
+  .sfa-opening:has(.sfa-film[data-engine='webgl']) ellipse {
+    animation-play-state: paused;
+  }
+  @keyframes sfa-trace {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    12%,
+    45% {
+      opacity: 1;
+    }
+    85%,
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
   }
   @keyframes sfa-departure {
     0% {
       scale: 1;
+      animation-timing-function: cubic-bezier(0.16, 0.39, 0.44, 0.9);
+    }
+    25% {
+      scale: 1.055;
       animation-timing-function: ease-out;
     }
-    38% {
-      scale: 1.075;
+    48% {
+      scale: 1.065;
     }
     100% {
       scale: 1;

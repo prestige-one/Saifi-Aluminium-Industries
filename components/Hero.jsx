@@ -3,6 +3,7 @@ import Placeholder from './Placeholder'
 import content from './content.json'
 import React, { useRef, useState } from 'react'
 import { useJourney } from './journey'
+import OpeningTrails from './OpeningTrails'
 const mainLinks = [1, 2, 3, 4, 5]
 const mobileLinks = [0, ...mainLinks, 7]
 export default function Hero({ Logo, Nav, enquire }) {
@@ -16,10 +17,25 @@ export default function Hero({ Logo, Nav, enquire }) {
     <section ref={root} id="home" aria-label="The Journey of Aluminium" data-mode={mode}>
       <div className="sfa-screen">
         <div className="sfa-opening" aria-hidden="true">
-          <picture>
-            <source media="(max-aspect-ratio: 21/25)" srcSet="/flight-portrait.webp" />
-            <img className="sfa-sky" fetchPriority="high" src="/flight.webp" alt="" />
-          </picture>
+          <div className="sfa-poster">
+            <picture>
+              <source media="(max-aspect-ratio: 21/25)" srcSet="/flight-portrait.webp" />
+              <img className="sfa-sky" fetchPriority="high" src="/flight.webp" alt="" />
+            </picture>
+            <OpeningTrails />
+            <video className="sfa-dune-intro" autoPlay muted playsInline disablePictureInPicture>
+              <source
+                media="(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 21/25)"
+                src="/flight-portrait.mp4"
+                type="video/mp4"
+              />
+              <source
+                media="(prefers-reduced-motion: no-preference)"
+                src="/flight.mp4"
+                type="video/mp4"
+              />
+            </video>
+          </div>
           <div className="sfa-night" />
           <div ref={canvas} className="sfa-film" />
         </div>

@@ -18,7 +18,11 @@ For a local production preview, run `npm run build`, then `npm run preview`. Ope
 
 ## Hero
 
-`journey.js` controls the five scenes and the 26-second animation timeline. Autoplay eases through the description, keeping it fully visible for 5 seconds and bringing playback to about 28 seconds. `renderer.js` sends only the latest camera pose when the worker becomes available. `flight.worker.js` loads the Three.js scene and builds the dunes away from the UI thread. The opening WebP files were rendered from V16 at time zero.
+The silent `flight.mp4` and `flight-portrait.mp4` clips show the first three seconds of the actual flight while the Three.js worker loads. The browser picks one by aspect ratio. The worker starts at the current playback position, then the clip pauses. With reduced motion the page requests neither clip. `OpeningTrails.jsx` adds highlights to the WebP fallback.
+
+If the camera path or dunes change, render both clips from `flight.js` with centred pointer coordinates at 30 fps (frames 0–89, time = frame / 30). Use 1248 × 712 and 608 × 1232, H.264 with fast start and no audio. Keep the matching poster crops and the three-second framing interval in sync.
+
+`journey.js` controls the five scenes and the 26-second animation timeline. Autoplay eases into flight and keeps the description fully visible for 5 seconds. `renderer.js` sends the latest camera pose to `flight.worker.js`, which builds the dunes away from the UI thread.
 
 The renderer caps output resolution and scales down after repeated slow frames. Without worker WebGL, with data saving, or after persistent graphics delays, the lightweight version transitions from the opening image to the night sky and logo. Reduced motion starts with the still opening and normal page scrolling. Rendering stops after the logo settles and pauses while the page is hidden, off screen or covered by a dialog.
 

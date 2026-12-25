@@ -76,7 +76,8 @@ export function flight(canvas, bitmaps, low) {
     }
     const filtered = (fn, d) =>
       (fn(d - 18) + 4 * fn(d - 9) + 6 * fn(d) + 4 * fn(d + 9) + fn(d + 18)) / 16
-    const opening = 1 - smooth(t, 0, 3.5)
+    // Keep the clip's exact crop until its last frame, even on ultrawide screens.
+    const opening = 1 - smooth(t, 3, 6.5)
     const framing = cam.aspect + (posterAspect - cam.aspect) * opening
     const zoom = 1 + Math.max(0, cam.aspect / posterAspect - 1) * opening
     if (cam.zoom !== zoom) {

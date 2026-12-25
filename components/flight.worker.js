@@ -26,6 +26,8 @@ self.onmessage = async ({ data }) => {
       )
       scene = flight(canvas, { sky, stars, surface }, low)
       scene.resize(data.size)
+      // Compile shaders behind the moving clip before asking for its latest pose.
+      scene.draw(data.t, data.x, data.y)
       self.postMessage('ready')
       return
     }
