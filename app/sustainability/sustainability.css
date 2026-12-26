@@ -1,0 +1,149 @@
+.sfa-inner-banner.sfa-sustainability-banner:before {
+  background:
+    linear-gradient(180deg, #040a13cb, transparent 32%),
+    linear-gradient(90deg, #030a138c, #030a1380 46%, transparent 66%);
+}
+.sfa-sustainability-banner h1 {
+  max-width: none;
+}
+.sfa-purpose {
+  align-items: center;
+}
+.sfa-preface.sfa-purpose h2 {
+  margin: 0;
+}
+.sfa-purpose h2:before {
+  content: '';
+  width: 40px;
+  height: 2px;
+  background: var(--g);
+  display: block;
+  margin-bottom: 23px;
+}
+.sfa-sustain-principles {
+  background: #f2f3f4;
+}
+.sfa-sustain-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 5.5vw, 85px);
+}
+.sfa-sustain-row + .sfa-sustain-row {
+  margin-top: clamp(50px, 5.75vw, 86px);
+}
+.sfa-sustain-row figure {
+  aspect-ratio: 1.5;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.sfa-sustain-row img {
+  position: absolute;
+  inset: 0;
+}
+.sfa-sustain-row:last-child figure {
+  order: 2;
+}
+.sfa-sustain-row article {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 22px;
+}
+.sfa-sustain-row article + article {
+  border-top: 1px solid #cdd2d7;
+  margin-top: 30px;
+  padding-top: 30px;
+}
+.sfa-sustain-row svg {
+  width: 40px;
+  color: #172538;
+}
+.sfa-sustain-row h2 {
+  font-size: clamp(22px, 2vw, 29px);
+  line-height: 1.13;
+  max-width: none;
+  margin: 3px 0 13px;
+}
+.sfa-sustain-row p {
+  max-width: 52ch;
+}
+@media (max-width: 1100px) {
+  .sfa-sustainability-banner .sfa-inner-shot {
+    object-position: 61% center;
+  }
+  .sfa-inner-banner.sfa-sustainability-banner:before {
+    background:
+      linear-gradient(180deg, #060b17c7, transparent 34%),
+      linear-gradient(90deg, #030b19c9, #030a1777 52%, transparent 85%);
+  }
+  .sfa-sustain-row {
+    gap: 30px;
+  }
+  .sfa-sustain-row article {
+    gap: 13px;
+    grid-template-columns: 32px 1fr;
+  }
+  .sfa-sustain-row svg {
+    width: 32px;
+  }
+  .sfa-sustain-row article + article {
+    margin-top: 22px;
+    padding-top: 22px;
+  }
+  .sfa-sustain-row figure {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .sfa-sustain-row:first-child img {
+    object-position: 76% center;
+  }
+  .sfa-sustain-row:last-child img {
+    object-position: 50% 100%;
+  }
+}
+@media (max-width: 800px) {
+  .sfa-sustainability-banner .sfa-inner-shot {
+    object-position: 66% 50%;
+  }
+  .sfa-inner-banner.sfa-sustainability-banner:before {
+    background:
+      linear-gradient(180deg, #060b17ac, transparent 37%, #040a1466 63%, transparent 90%),
+      linear-gradient(90deg, #030a15ba, #030a14a6 62%, #030a1417);
+  }
+  .sfa-sustainability-banner .sfa-title {
+    padding-bottom: 34px;
+  }
+  .sfa-sustainability-banner .sfa-title h1 {
+    font-size: clamp(24px, 7.7vw, 43px);
+  }
+  .sfa-purpose h2 br:first-child {
+    display: none;
+  }
+  .sfa-purpose h2:before {
+    margin-bottom: 17px;
+  }
+  .sfa-sustain-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 27px;
+  }
+  .sfa-sustain-row figure {
+    aspect-ratio: 1.65;
+    height: auto;
+  }
+  .sfa-sustain-row:last-child figure {
+    order: 0;
+  }
+  .sfa-sustain-row h2 {
+    margin: 2px 0 10px;
+    font-size: clamp(21px, 5.9vw, 26px);
+  }
+  .sfa-sustain-row p {
+    max-width: none;
+  }
+}
+@media (max-width: 720px) {
+  .sfa-sustainability-banner .sfa-inner-shot {
+    object-position: calc(78% - 14vw) center;
+  }
+}

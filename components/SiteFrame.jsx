@@ -1,8 +1,9 @@
 'use client'
-import { createContext, useContext, useRef, useState } from 'react'
+import { createContext, useContext, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import BackToTop from './BackToTop'
+import MobileMenu from './MobileMenu'
 import Placeholder from './Placeholder'
 import images from './images'
 import copy from './content.json'
@@ -12,8 +13,13 @@ const Dialog = dynamic(() => import('./Dialog'), { ssr: false })
 const SiteContext = createContext(null)
 export const useSite = () => useContext(SiteContext)
 const { links } = copy
-const pages = { 1: '/about-us', 2: copy.products.href }
-const footerSections = { 0: '#home', 3: '#industries', 4: '#manufacturing', 5: '#sustainability' }
+const pages = {
+  1: '/about-us',
+  2: copy.products.href,
+  3: copy.industries.href,
+  4: copy.manufacturing.href,
+  5: '/sustainability',
+}
 const mainLinks = [1, 2, 3, 4, 5]
 const footerLinks = [0, ...mainLinks, 6]
 function Logo() {
@@ -25,20 +31,17 @@ function Logo() {
   )
 }
 
-function Nav({ footer = false, close }) {
+function Nav({ footer = false }) {
   const { home } = useSite()
   const pathname = usePathname()
   const items = footer ? footerLinks : mainLinks
   return items.map((i) => {
-    let href = pages[i]
-    if (footer && footerSections[i]) {
-      href = home ? footerSections[i] : i === 0 ? '/' : '/' + footerSections[i]
-    }
+    const href = i === 0 ? (home ? '#home' : '/') : pages[i]
     if (!href) {
       return footer ? <Placeholder key={i}>{links[i]}</Placeholder> : <span key={i}>{links[i]}</span>
     }
     return (
-      <a key={i} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={close}>
+      <a key={i} href={href} aria-current={pathname === href ? 'page' : undefined}>
         {links[i]}
       </a>
     )
@@ -46,30 +49,22 @@ function Nav({ footer = false, close }) {
 }
 
 export function Header() {
-  const menu = useRef(null)
   const { home, contact } = useSite()
   return (
-    <>
-      <header className={home ? undefined : 'sfa-wrap'}>
-        <Logo />
-        <nav>
+    <header className={home ? undefined : 'sfa-wrap'}>
+      <Logo />
+      <nav>
+        <Nav />
+      </nav>
+      <div className="sfa-right">
+        <button className="sfa-outline" onClick={contact}>
+          Business Enquiries
+        </button>
+        <MobileMenu logo={<Logo />}>
           <Nav />
-        </nav>
-        <div className="sfa-right">
-          <button className="sfa-outline" onClick={contact}>
-            Business Enquiries
-          </button>
-          <button className="sfa-menu" aria-label="Open menu" onClick={() => menu.current.showModal()}>
-            <i />
-            <i />
-          </button>
-        </div>
-      </header>
-      <dialog ref={menu} className="sfa-navigation">
-        <button onClick={() => menu.current.close()}>Close</button>
-        <Nav close={() => menu.current.close()} />
-      </dialog>
-    </>
+        </MobileMenu>
+      </div>
+    </header>
   )
 }
 

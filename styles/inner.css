@@ -18,6 +18,9 @@
     linear-gradient(90deg, #080f214d, #080f2161 40%, transparent 52%);
 }
 .sfa-inner-shot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -66,7 +69,36 @@
 .sfa-inner-content + footer .sfa-final {
   padding-block: clamp(76px, 5vw + 44px, 116px);
 }
+.sfa-preface {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: clamp(36px, 4.5vw, 64px);
+}
+.sfa-preface p {
+  max-width: none;
+}
+.sfa-preface p + p {
+  margin-top: 13px;
+}
+.sfa-preface h2 {
+  margin: 17px 0 0;
+  max-width: none;
+}
+.sfa-preface small {
+  margin-top: 6px;
+}
 @media (max-width: 800px) {
+  .sfa-preface {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 21px;
+  }
+  .sfa-preface h2 {
+    margin-top: 13px;
+  }
+  .sfa-preface small {
+    margin-top: 0;
+  }
+
   .sfa-inner-banner {
     height: 390px;
   }

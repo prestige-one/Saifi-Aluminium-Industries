@@ -1,0 +1,94 @@
+.sfa-inner-banner.sfa-manufacturing-banner:before {
+  background:
+    linear-gradient(180deg, #03070ded, #03070d77 12%, transparent 29%),
+    linear-gradient(90deg, #0509108c, #0609118a 46%, transparent 70%);
+}
+.sfa-manufacturing-banner .sfa-title {
+  padding-bottom: 46px;
+}
+.sfa-manufacturing-banner .sfa-title p {
+  color: #e7ebef;
+  font-size: 18px;
+  margin-top: 19px;
+  line-height: 1.43;
+  max-width: 46ch;
+}
+.sfa-metrology {
+  color: white;
+  background: #060e18 url(/manufacturing-inspection.webp) 58% 54% / cover no-repeat;
+  display: flex;
+  align-items: center;
+  min-height: clamp(360px, 30vw, 540px);
+}
+.sfa-metrology .sfa-wrap > div {
+  max-width: 42%;
+}
+.sfa-metrology h2 {
+  max-width: none;
+  margin: 16px 0 20px;
+}
+.sfa-metrology p {
+  max-width: 48ch;
+  color: #d8dee6;
+}
+@media (max-width: 1100px) {
+  .sfa-manufacturing-banner .sfa-inner-shot {
+    object-position: 63% center;
+  }
+  .sfa-inner-banner.sfa-manufacturing-banner:before {
+    background:
+      linear-gradient(180deg, #040a13bc, transparent 37%),
+      linear-gradient(90deg, #040810db 0%, #07132089 49%, transparent 80%);
+  }
+  .sfa-metrology {
+    background-position: 52% center;
+  }
+}
+@media (max-width: 800px) {
+  .sfa-manufacturing-banner .sfa-inner-shot {
+    object-position: 66% center;
+  }
+  .sfa-manufacturing-banner .sfa-title {
+    padding-bottom: 38px;
+  }
+  .sfa-manufacturing-banner .sfa-title h1 {
+    font-size: clamp(26px, 7.45vw, 42px);
+  }
+  .sfa-manufacturing-banner .sfa-title p {
+    font-size: 15px;
+    margin-top: 14px;
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+  .sfa-inner-banner.sfa-manufacturing-banner:before {
+    background:
+      linear-gradient(180deg, #03070bbc, transparent 32%, #04060855 62%, transparent 90%),
+      linear-gradient(90deg, #05090ed9, #02091294 66%, transparent);
+  }
+  .sfa-metrology {
+    display: block;
+    min-height: 0;
+    background: #050d17;
+    padding-top: 0;
+  }
+  .sfa-metrology:before {
+    content: '';
+    display: block;
+    aspect-ratio: 1.9;
+    background:
+      linear-gradient(0deg, #050d17, transparent 24%),
+      url(/manufacturing-inspection.webp) 96% center/cover no-repeat;
+    margin-bottom: 19px;
+  }
+  .sfa-metrology .sfa-wrap > div {
+    max-width: none;
+  }
+  .sfa-metrology h2 {
+    margin: 12px 0 16px;
+  }
+}
+@media (max-width: 480px) {
+  .sfa-manufacturing-banner .sfa-inner-shot {
+    object-position: calc(74% + 13vw) center;
+  }
+}

@@ -143,8 +143,7 @@
   line-height: 1.5;
   margin-bottom: 8px;
 }
-nav button:hover,
-.sfa-navigation button:hover {
+nav button:hover {
   color: #f1d680;
 }
 .sfa-chapter p {

@@ -1,6 +1,20 @@
+# Sustainability
+
+The aluminium sunshades, profiles and offcuts, and solar rooftop in `sustainability-*.webp` are OpenAI ImageGen illustrations of material and energy use. They do not depict Saifi facilities or projects.
+
+# Manufacturing
+
+The six `manufacturing-*.webp` illustrations use OpenAI ImageGen artwork to convey Saifi’s manufacturing vision. They are conceptual views. The hero loop in `manufacturing-pour.mp4` adds procedurally rendered molten metal, reflections, droplets and ripples to the foundry scene.
+
+# Industries
+
+The canopy in `industries-hero.webp` and the four `industry-*.webp` application images are OpenAI ImageGen illustrations. They show possible uses of aluminium. They do not depict completed Saifi projects.
+
 # Products & Solutions
 
-The architectural hero (`products-hero.webp`), extruded frame (`profile-types.webp`), CNC milling operation (`automotive-profile.webp`), and concept drawing (`custom-section.webp`) are AI-generated illustrations. The finish swatches illustrate a palette and do not indicate product availability.
+The architectural hero (`products-hero.webp`), extruded frame (`profile-types.webp`), CNC milling operation (`automotive-profile.webp`), and concept drawing (`custom-section.webp`) are AI-generated illustrations.
+
+The aluminium façade in Surface Finishing (`finish-facade-1200.webp` and `finish-facade-2172.webp`) was generated with OpenAI ImageGen to illustrate six finishes on a fictional building.
 
 # About Us
 

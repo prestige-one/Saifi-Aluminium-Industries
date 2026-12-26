@@ -383,19 +383,6 @@ dialog > img {
 dialog .sfa-primary {
   margin-top: 20px;
 }
-.sfa-navigation {
-  background: #10151a;
-  color: #fff;
-}
-.sfa-navigation > :is(a, span) {
-  display: block;
-  font-size: clamp(22px, 2.1vw, 30px);
-  padding: 10px 0;
-  letter-spacing: -0.04em;
-}
-.sfa-navigation a:first-of-type {
-  margin-top: 36px;
-}
 @media (max-width: 800px) {
   .sfa-legacy {
     grid-template-columns: 1fr;

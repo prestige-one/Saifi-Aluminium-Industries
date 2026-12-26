@@ -103,10 +103,6 @@
     }
   }
 }
-.sfa-navigation > :is(a, span) {
-  overflow-wrap: anywhere;
-}
-
 .sfa-back-top.sfa-primary {
   position: fixed;
   z-index: 5;

@@ -1,4 +1,3 @@
-import Placeholder from './Placeholder'
 import images from './images'
 import React, { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
@@ -96,7 +95,9 @@ export default function Manufacturing({ content }) {
           <small>{content.label}</small>
           <h2 id="sfa-vision-title">{content.heading}</h2>
           <p>{content.intro}</p>
-          <Placeholder className="sfa-link">{content.cta}</Placeholder>
+          <a className="sfa-link" href={content.href}>
+            {content.cta}
+          </a>
         </div>
         <ProfileScan />
       </div>

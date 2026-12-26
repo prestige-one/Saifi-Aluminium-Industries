@@ -1,6 +1,6 @@
 import InnerPage from '../../components/InnerPage'
+import PageIntro from '../../components/PageIntro'
 import copy from '../../components/content.json'
-import FinishSamples from './FinishSamples'
 import './products.css'
 
 export const metadata = {
@@ -38,7 +38,7 @@ function ProductCopy({ number, title, children }) {
     <div className="sfa-entry">
       <small>{number}</small>
       <h2>{title}</h2>
-      <p>{children}</p>
+      {children && <p>{children}</p>}
     </div>
   )
 }
@@ -57,33 +57,29 @@ export default function ProductsPage() {
       }
       description="Aluminium solutions for the evolving demands of modern industry."
     >
-      <section className="sfa-pad">
-        <div className="sfa-wrap sfa-preface">
-          <div>
-            <small>{copy.products.label}</small>
-            <h2>
-              Material Solutions <br />
-              for a Changing World
-            </h2>
-          </div>
-          <div>
-            <p>
-              Aluminium has become an essential material across a diverse range of industries, offering a
-              distinctive combination of lightweight performance, durability, adaptability and
-              recyclability.
-            </p>
-            <p>
-              Saifi Aluminium Industries envisions a diversified product portfolio developed around these
-              inherent material advantages, with a focus on engineering requirements, architectural
-              applications and industrial performance.
-            </p>
-            <p>
-              Our product strategy is guided by the ambition to address the specific requirements of
-              businesses, contractors, consultants and industrial partners.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageIntro
+        label={copy.products.label}
+        title={
+          <>
+            Material Solutions <br />
+            for a Changing World
+          </>
+        }
+      >
+        <p>
+          Aluminium has become an essential material across a diverse range of industries, offering a
+          distinctive combination of lightweight performance, durability, adaptability and recyclability.
+        </p>
+        <p>
+          Saifi Aluminium Industries envisions a diversified product portfolio developed around these
+          inherent material advantages, with a focus on engineering requirements, architectural
+          applications and industrial performance.
+        </p>
+        <p>
+          Our product strategy is guided by the ambition to address the specific requirements of
+          businesses, contractors, consultants and industrial partners.
+        </p>
+      </PageIntro>
       <section className="sfa-pad sfa-products">
         <div className="sfa-wrap sfa-profiles">
           {profiles.map(({ title, description, image, alt }, index) => (
@@ -123,7 +119,7 @@ export default function ProductsPage() {
         </div>
       </section>
       <section className="sfa-pad">
-        <FinishSamples>
+        <div className="sfa-wrap sfa-facade">
           <ProductCopy
             number="05"
             title={
@@ -132,12 +128,23 @@ export default function ProductsPage() {
                 Surface Finishing
               </>
             }
-          >
+          />
+          <p>
             Surface finishing enhances aluminium’s appearance, durability and suitability for different
             environmental and application requirements. Processes such as anodising and powder coating
             offer distinct functional and aesthetic advantages.
-          </ProductCopy>
-        </FinishSamples>
+          </p>
+          <img
+            src="/finish-facade-2172.webp"
+            srcSet="/finish-facade-1200.webp 1200w, /finish-facade-2172.webp 2172w"
+            sizes="(max-width: 800px) 124vw, (max-width: 1333px) 90vw, 1200px"
+            width="2172"
+            height="724"
+            loading="lazy"
+            decoding="async"
+            alt="Six metallic finishes on vertical aluminium fins along a glass façade"
+          />
+        </div>
       </section>
     </InnerPage>
   )

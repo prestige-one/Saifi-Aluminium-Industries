@@ -25,12 +25,10 @@ header nav {
   white-space: nowrap;
   font-size: 15px;
 }
-header nav,
-.sfa-navigation > :is(a, span) {
+header nav {
   text-transform: uppercase;
 }
-nav a:hover,
-.sfa-navigation a:hover {
+nav a:hover {
   color: #f1d680;
 }
 .sfa-logo {
@@ -47,6 +45,13 @@ nav a:hover,
 .sfa-menu {
   display: none;
   width: 30px;
+  min-height: 44px;
+  position: relative;
+}
+.sfa-menu::before {
+  content: '';
+  position: absolute;
+  inset: 0 -10px;
 }
 .sfa-menu i {
   display: block;

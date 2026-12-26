@@ -158,11 +158,9 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
     await p.waitForTimeout(1100)
     await p.screenshot({ path: 'test-results/light.png' })
     await p.click('.sfa-menu')
-    await p.click('.sfa-navigation button')
+    await p.click('.sfa-menu-panel button[aria-label="Close menu"]')
     await p.click('.sfa-skip')
-    await p.click('footer nav a[href="#industries"]')
-    await p.waitForTimeout(1200)
-    assert.equal(new URL(p.url()).hash, '#industries')
+    await p.locator('#industries').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
     assert.equal(await p.locator('.sfa-pinned').count(), 0)
     assert(await p.locator('#industries').evaluate((e) => Math.abs(e.getBoundingClientRect().top) < 2))
     await p.waitForSelector('#industries .sfa-index button:nth-child(2)[aria-pressed=true]', {

@@ -50,7 +50,7 @@ const route = '/aluminium-products'
       assert(gaps.length === 4 && gaps.every((n) => n === gaps[0] && n >= 56 && n <= 100))
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width)
       if (!mobile) await checkNativeWheel(p)
-      for (const part of ['.sfa-profiles', '.sfa-custom-profile', '.sfa-samples']) {
+      for (const part of ['.sfa-profiles', '.sfa-custom-profile', '.sfa-facade']) {
         const el = p.locator(part)
         await el.evaluate((e) => e.scrollIntoView({ behavior: 'instant', block: 'center' }))
         if (motion) await p.waitForSelector(part + '[data-sfa-reveal=entered]')
@@ -65,15 +65,23 @@ const route = '/aluminium-products'
       }))
       assert.equal(layout.clip, 'none', 'The home wireframe animation must not clip the product copy')
       assert(Math.abs(layout.left - layout.expected) < 1, 'Custom Solutions must align with the cards')
-      const buttons = p.locator('.sfa-palette button')
-      assert.equal(await buttons.count(), 6)
-      for (const btn of await buttons.all()) {
-        await btn.click()
-        assert.equal(await btn.getAttribute('aria-pressed'), 'true')
-        assert.equal(await p.locator('.sfa-palette [aria-pressed=true]').count(), 1)
-      }
-      await buttons.last().click()
-      assert.equal(await p.locator('.sfa-palette [aria-pressed=true]').count(), 0)
+      const facade = p.locator('.sfa-facade')
+      assert.equal(await facade.locator('button').count(), 0)
+      assert.equal(await facade.locator('img').count(), 1)
+      const geometry = await facade.evaluate((section) => {
+        const heading = section.querySelector('h2').getBoundingClientRect()
+        const copy = section.querySelector('p').getBoundingClientRect()
+        const image = section.querySelector('img').getBoundingClientRect()
+        return {
+          stacked: copy.top >= heading.bottom,
+          below: image.top > Math.max(heading.bottom, copy.bottom),
+          fullWidth: Math.abs(image.width - section.getBoundingClientRect().width) < 1,
+          ratio: image.width / image.height,
+        }
+      })
+      assert.equal(geometry.stacked, width <= 800)
+      assert(geometry.below && geometry.fullWidth)
+      assert(Math.abs(geometry.ratio - (width <= 800 ? 2.18 : 3.25)) < 0.01)
       await p.locator('footer .sfa-primary').click()
       await p.waitForSelector('dialog[open] form')
       await p.keyboard.press('Escape')

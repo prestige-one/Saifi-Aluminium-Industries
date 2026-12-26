@@ -56,6 +56,7 @@
     "cta": "Explore Products & Solutions"
   },
   "industries": {
+    "href": "/industries",
     "label": "Industries we aim to serve",
     "heading": "Shaping the Industries of Tomorrow",
     "intro": "Aluminium plays an integral role in shaping the built environment, advancing engineering and supporting the infrastructure of tomorrow.",
@@ -84,6 +85,7 @@
     "cta": "Explore Industry Applications"
   },
   "manufacturing": {
+    "href": "/aluminium-manufacturing",
     "label": "Manufacturing vision",
     "heading": "Driven by Technology. Defined by Quality.",
     "intro": "At Saifi Aluminium Industries, our manufacturing philosophy integrates advanced technology, engineering precision and rigorous quality standards to deliver aluminium solutions that meet the evolving demands of modern industry.",

@@ -1,0 +1,28 @@
+.sfa-inner-banner.sfa-industries-banner:before {
+  background:
+    linear-gradient(180deg, #040b18b8, transparent 32%),
+    linear-gradient(90deg, #081121b0, #07102188 38%, transparent 63%);
+}
+.sfa-industries-banner h1 {
+  max-width: none;
+}
+@media (max-width: 1100px) {
+  .sfa-inner-banner.sfa-industries-banner:before {
+    background:
+      linear-gradient(180deg, #0a101faa, transparent 32%),
+      linear-gradient(90deg, #061024cf, transparent 85%);
+  }
+}
+@media (max-width: 800px) {
+  .sfa-industries-banner .sfa-inner-shot {
+    object-position: 36% center;
+  }
+  .sfa-inner-banner.sfa-industries-banner:before {
+    background:
+      linear-gradient(180deg, #030c218f, transparent 38%, #08142745 61%, transparent 83%),
+      linear-gradient(90deg, #061024b3, #06102480 54%, transparent);
+  }
+  .sfa-industries-banner .sfa-title {
+    padding-bottom: 30px;
+  }
+}

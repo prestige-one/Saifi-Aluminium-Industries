@@ -3,13 +3,9 @@ const assert = require('node:assert/strict')
 async function checkMainMenu(menu) {
   assert.deepEqual(
     await menu.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
-    ['/about-us', '/aluminium-products'],
+    ['/about-us', '/aluminium-products', '/industries', '/aluminium-manufacturing', '/sustainability'],
   )
-  assert.deepEqual(await menu.locator('span').allTextContents(), [
-    'Industries',
-    'Manufacturing',
-    'Sustainability',
-  ])
+  assert.equal(await menu.locator('span').count(), 0)
 }
 
 async function checkNativeWheel(page, delta = 110) {

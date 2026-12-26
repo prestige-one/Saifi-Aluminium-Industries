@@ -6,6 +6,7 @@ import '../styles/manufacturing.css'
 import '../styles/sustainability.css'
 import '../styles/site.css'
 import '../styles/enquiry.css'
+import '../styles/mobile-menu.css'
 
 export const metadata = {
   title: 'Saifi Aluminium Industries | Aluminium Solutions UAE',
