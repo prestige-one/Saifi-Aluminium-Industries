@@ -162,7 +162,15 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
     await p.click('.sfa-skip')
     await p.locator('#industries').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
     assert.equal(await p.locator('.sfa-pinned').count(), 0)
-    assert(await p.locator('#industries').evaluate((e) => Math.abs(e.getBoundingClientRect().top) < 2))
+    await p.waitForFunction(
+      () =>
+        Math.abs(
+          document.querySelector('#industries').getBoundingClientRect().top -
+            document.querySelector('header').getBoundingClientRect().bottom,
+        ) < 2,
+      null,
+      { timeout: 1500 },
+    )
     await p.waitForSelector('#industries .sfa-index button:nth-child(2)[aria-pressed=true]', {
       timeout: 5200,
     })

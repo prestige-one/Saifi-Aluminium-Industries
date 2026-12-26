@@ -1,3 +1,7 @@
+# Contact Us
+
+`contact-executive.webp` is an OpenAI ImageGen illustration of a boardroom overlooking Dubai. The view is illustrative and does not identify a Saifi office.
+
 # Sustainability
 
 The aluminium sunshades, profiles and offcuts, and solar rooftop in `sustainability-*.webp` are OpenAI ImageGen illustrations of material and energy use. They do not depict Saifi facilities or projects.

@@ -27,10 +27,7 @@
 .sfa-layout {
   height: 100%;
   display: grid;
-  grid-template-rows: clamp(72px, 11svh, 98px) 1fr clamp(92px, 15svh, 138px);
-}
-header {
-  position: relative;
+  grid-template-rows: var(--sfa-home-header) 1fr clamp(92px, 15svh, 138px);
 }
 .sfa-stage {
   position: absolute;
@@ -177,7 +174,7 @@ header {
 }
 @media (max-height: 510px) {
   .sfa-layout {
-    grid-template-rows: 56px 1fr 70px;
+    grid-template-rows: var(--sfa-home-header) 1fr 70px;
   }
   .sfa-logo {
     width: 110px;

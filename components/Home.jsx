@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import { useSite } from './SiteFrame'
 import FactoryImage from './FactoryImage'
 import Showcase from './Showcase'
@@ -24,9 +25,9 @@ export default function Home() {
               {about.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-              <a className="sfa-link" href="/about-us">
+              <Link prefetch={false} className="sfa-link" href="/about-us">
                 {about.cta}
-              </a>
+              </Link>
             </div>
           </div>
         </section>

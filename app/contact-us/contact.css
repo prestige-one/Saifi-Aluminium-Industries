@@ -1,0 +1,275 @@
+.sfa-inner-banner.sfa-contact-banner:before {
+  background:
+    linear-gradient(180deg, #050912ce, transparent 33%),
+    linear-gradient(90deg, #050b1599, #060c1855 45%, transparent 74%);
+}
+.sfa-contact-banner .sfa-title {
+  padding-bottom: 41px;
+}
+.sfa-contact-banner .sfa-title p {
+  font-size: 18px;
+  color: #f0f1f3;
+  max-width: 49ch;
+  margin-top: 19px;
+  line-height: 1.48;
+}
+.sfa-reach {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.27fr);
+  gap: clamp(44px, 6vw, 95px);
+  align-items: start;
+}
+.sfa-contact-copy {
+  padding-top: 10px;
+}
+.sfa-contact-copy h2 {
+  max-width: none;
+  margin: 0 0 22px;
+  font-size: clamp(32px, 2.9vw, 43px);
+}
+.sfa-contact-copy h2:before {
+  content: '';
+  display: block;
+  background: var(--g);
+  height: 2px;
+  width: 38px;
+  margin-bottom: 24px;
+}
+.sfa-office {
+  margin-top: 34px;
+  border-top: 1px solid #d8dde2;
+  padding-top: 34px;
+}
+.sfa-office-id {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 32px;
+}
+.sfa-office-id img {
+  width: 35px;
+  height: auto;
+}
+.sfa-office-id h3 {
+  font-size: clamp(19px, 1.5vw, 22px);
+  margin: 0 0 5px;
+}
+.sfa-office-id p {
+  font-size: 15px;
+}
+.sfa-location,
+.sfa-office .sfa-office-contacts > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #262e35;
+  font-size: 16px;
+  line-height: 1.4;
+  margin-top: 18px;
+}
+.sfa-office svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #243547;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sfa-office .sfa-office-contacts .sfa-menu-socials {
+  margin-top: 32px;
+  gap: 24px;
+}
+.sfa-office .sfa-menu-socials svg {
+  fill: #182331;
+  stroke: none;
+  width: 19px;
+  height: 19px;
+}
+.sfa-inline-enquiry {
+  scroll-margin-top: 24px;
+  border-radius: 14px;
+  background: #f2f4f5;
+  padding: clamp(30px, 3vw, 44px);
+}
+.sfa-inline-enquiry h2 {
+  font-size: clamp(28px, 2.3vw, 35px);
+  margin: 0 0 12px;
+}
+.sfa-inline-enquiry > p {
+  font-size: 15px;
+  max-width: 60ch;
+}
+.sfa-inline-enquiry form {
+  margin: 28px 0 0;
+  display: block;
+}
+.sfa-inline-enquiry .sfa-fields {
+  gap: 19px 18px;
+}
+.sfa-inline-enquiry .sfa-notice {
+  margin: 26px auto 0;
+  text-align: center;
+  color: #243547;
+}
+.sfa-inline-enquiry .sfa-dial-options {
+  width: max(100%, min(280px, 100vw - 90px));
+}
+.sfa-inline-enquiry .sfa-dial-options li {
+  overflow-wrap: anywhere;
+}
+.sfa-inline-enquiry .sfa-field label {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.sfa-inline-enquiry :is(input, select, .sfa-dial) {
+  height: 46px;
+}
+.sfa-inline-enquiry .sfa-primary {
+  display: flex;
+  width: fit-content;
+  min-width: 48%;
+  margin: 26px auto 0;
+}
+.sfa-contact-banner ~ footer .sfa-foot nav a[aria-current] {
+  color: var(--g);
+}
+@media (max-width: 1100px) {
+  .sfa-contact-banner .sfa-inner-shot {
+    object-position: 66% center;
+  }
+  .sfa-inner-banner.sfa-contact-banner:before {
+    background:
+      linear-gradient(180deg, #060913ad, transparent 40%),
+      linear-gradient(90deg, #050b16d9, #050d1c77 50%, transparent 85%);
+  }
+  .sfa-reach {
+    gap: 32px;
+    grid-template-columns: 1fr 1.6fr;
+  }
+  .sfa-contact-copy h2 {
+    font-size: 30px;
+  }
+  .sfa-inline-enquiry {
+    padding: 26px;
+  }
+  .sfa-inline-enquiry .sfa-field label {
+    font-size: 13px;
+  }
+  .sfa-inline-enquiry .sfa-fields {
+    gap: 16px 12px;
+  }
+  .sfa-inline-enquiry .sfa-fields:not(:has(.sfa-error)) {
+    align-items: end;
+  }
+  .sfa-inline-enquiry .sfa-phone {
+    grid-template-columns: 98px minmax(0, 1fr);
+    gap: 6px;
+  }
+  .sfa-inline-enquiry .sfa-dial {
+    padding-inline: 7px;
+    gap: 6px;
+  }
+  .sfa-contact-banner .sfa-title p {
+    max-width: 42ch;
+  }
+}
+@media (max-width: 900px) {
+  .sfa-reach {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+  }
+  .sfa-contact-copy {
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 44px;
+  }
+  .sfa-contact-copy h2 {
+    grid-column: 1;
+    align-self: end;
+  }
+  .sfa-office {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  .sfa-inline-enquiry {
+    width: 100%;
+  }
+}
+@media (max-width: 800px) {
+  .sfa-contact-banner .sfa-inner-shot {
+    object-position: 76% center;
+  }
+  .sfa-inner-banner.sfa-contact-banner:before {
+    background:
+      linear-gradient(180deg, #02091777, transparent 36%, #03081850 75%, transparent),
+      linear-gradient(90deg, #040914dd, #07102195 55%, #040a1417);
+  }
+  .sfa-contact-banner .sfa-title {
+    padding-bottom: 28px;
+  }
+  .sfa-contact-banner .sfa-title p {
+    font-size: 15px;
+    line-height: 1.44;
+    max-width: 36ch;
+    margin-top: 14px;
+  }
+  .sfa-contact-banner .sfa-title h1 {
+    font-size: clamp(30px, 8.5vw, 43px);
+  }
+}
+@media (max-width: 670px) {
+  .sfa-contact-copy {
+    display: block;
+  }
+  .sfa-contact-copy h2 {
+    font-size: clamp(27px, 7.4vw, 32px);
+    margin-bottom: 15px;
+  }
+  .sfa-contact-copy h2:before {
+    margin-bottom: 18px;
+  }
+  .sfa-office {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #d8dde2;
+  }
+  .sfa-office-id {
+    margin-bottom: 20px;
+    gap: 14px;
+  }
+  .sfa-office-id img {
+    width: 30px;
+  }
+  .sfa-office-id h3 {
+    font-size: 18px;
+  }
+  .sfa-office-id p {
+    font-size: 14px;
+  }
+  .sfa-office .sfa-office-contacts > div,
+  .sfa-location {
+    font-size: 15px;
+    margin-top: 14px;
+  }
+  .sfa-office .sfa-office-contacts .sfa-menu-socials {
+    margin-top: 24px;
+  }
+  .sfa-inline-enquiry {
+    padding: 26px 19px;
+  }
+  .sfa-inline-enquiry .sfa-primary {
+    width: 100%;
+  }
+  .sfa-inline-enquiry .sfa-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sfa-contact-banner .sfa-inner-shot {
+    object-position: calc(83% - 4vw) center;
+  }
+}

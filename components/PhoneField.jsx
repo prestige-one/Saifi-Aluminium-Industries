@@ -1,16 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { getCountryCallingCode } from 'libphonenumber-js/max'
+import flags from 'flag-icons/country.json'
 import { countries } from './enquiry'
 
-const names = new Intl.DisplayNames(['en'], { type: 'region' })
-export const regions = countries
-  .map((code) => ({
-    code,
-    name: names.of(code),
-    dial: '+' + getCountryCallingCode(code),
-    flag: '/flags/' + code.toLowerCase() + '.svg',
+// The same English names and order must render in Node and the visitor's browser.
+const supported = new Set(countries)
+export const regions = flags
+  .filter(({ code }) => supported.has(code.toUpperCase()))
+  .map(({ code, name }) => ({
+    code: code.toUpperCase(),
+    name,
+    dial: '+' + getCountryCallingCode(code.toUpperCase()),
+    flag: '/flags/' + code + '.svg',
   }))
-  .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 
 function DialOptions({ active, selected, choose, id }) {
   const list = useRef(null)
@@ -84,9 +86,11 @@ function DialPicker({ id }) {
     if (!open) {
       trigger.focus({ preventScroll: true })
       const bounds = trigger.getBoundingClientRect()
-      const dialog = trigger.closest('dialog').getBoundingClientRect()
-      const above = bounds.top - dialog.top
-      const below = dialog.bottom - bounds.bottom
+      const dialog = trigger.closest('dialog')?.getBoundingClientRect()
+      const above =
+        bounds.top -
+        (dialog?.top ?? document.querySelector('.sfa-header')?.getBoundingClientRect().bottom ?? 0)
+      const below = (dialog?.bottom ?? window.innerHeight) - bounds.bottom
       trigger.parentElement.dataset.above = below < 268 && above > below
       trigger.parentElement.style.setProperty(
         '--sfa-list-height',

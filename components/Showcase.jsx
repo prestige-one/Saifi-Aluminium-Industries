@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Placeholder from './Placeholder'
 import images from './images'
 import { useEffect } from 'react'
@@ -39,9 +40,9 @@ export default function Showcase({ section, industry = false, blocked }) {
             ))}
           </div>
           {section.href ? (
-            <a className="sfa-link" href={section.href}>
+            <Link prefetch={false} className="sfa-link" href={section.href}>
               {cta}
-            </a>
+            </Link>
           ) : (
             <Placeholder className="sfa-link">{cta}</Placeholder>
           )}

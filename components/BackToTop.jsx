@@ -5,6 +5,7 @@ export default function BackToTop({ target }) {
 
   useEffect(() => {
     const hero = document.getElementById(target)
+    if (!hero) return
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio < 0.1), {
       threshold: 0.1,
     })

@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react'
 
-export function useSectionFade() {
+export function useSectionFade(pathname) {
   useLayoutEffect(() => {
     if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
@@ -27,5 +27,5 @@ export function useSectionFade() {
       observer.disconnect()
       for (const block of blocks) block.removeAttribute('data-sfa-reveal')
     }
-  }, [])
+  }, [pathname])
 }

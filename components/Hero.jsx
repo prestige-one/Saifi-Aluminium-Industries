@@ -1,9 +1,9 @@
+import Link from 'next/link'
 import images from './images'
 import content from './content.json'
 import React, { useRef, useState } from 'react'
 import { useJourney } from './journey'
 import OpeningTrails from './OpeningTrails'
-import { Header } from './SiteFrame'
 export default function Hero({ enquire }) {
   const root = useRef(null),
     canvas = useRef(null)
@@ -38,7 +38,6 @@ export default function Hero({ enquire }) {
         </div>
         <img className="sfa-symbol" src={images.symbol} alt="Saifi" />
         <div className="sfa-wrap sfa-layout">
-          <Header />
           <div className="sfa-stage">
             {content.hero.slice(0, 4).map((s, i) => (
               <div key={s} className="sfa-chapter">
@@ -51,9 +50,9 @@ export default function Hero({ enquire }) {
             <h2>{content.name}</h2>
             <p className="sfa-tagline">{content.hero[4]}</p>
             <div className="sfa-actions">
-              <a className="sfa-primary" href={content.products.href}>
+              <Link prefetch={false} className="sfa-primary" href={content.products.href}>
                 Explore Our Solutions
-              </a>
+              </Link>
               <button className="sfa-outline" onClick={enquire}>
                 Get in Touch
               </button>

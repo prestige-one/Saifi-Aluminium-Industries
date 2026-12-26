@@ -1,9 +1,8 @@
-import SiteFrame, { Header } from './SiteFrame'
 import '../styles/inner.css'
 
 export default function InnerPage({ bannerClass, image, overlay, label, title, description, children }) {
   return (
-    <SiteFrame>
+    <>
       <div id="top" className={`sfa-inner-banner ${bannerClass}`}>
         <img
           className="sfa-inner-shot"
@@ -14,7 +13,6 @@ export default function InnerPage({ bannerClass, image, overlay, label, title, d
           alt=""
         />
         {overlay}
-        <Header />
         <div className="sfa-wrap sfa-title">
           <small>{label}</small>
           <h1>{title}</h1>
@@ -22,6 +20,6 @@ export default function InnerPage({ bannerClass, image, overlay, label, title, d
         </div>
       </div>
       <main className="sfa-inner-content">{children}</main>
-    </SiteFrame>
+    </>
   )
 }

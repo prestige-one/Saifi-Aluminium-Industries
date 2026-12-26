@@ -180,7 +180,7 @@
 .sfa-field [aria-invalid='true'] {
   border-color: #bd242d;
 }
-.sfa-modal .sfa-error {
+.sfa-enquiry-form .sfa-error {
   font-size: 13px;
   line-height: 1.35;
   color: #ab1c28;
@@ -192,7 +192,7 @@
   min-width: calc(50% - 8px);
   margin-inline: auto;
 }
-.sfa-modal button:disabled {
+.sfa-enquiry-form button:disabled {
   opacity: 0.6;
   cursor: wait;
 }

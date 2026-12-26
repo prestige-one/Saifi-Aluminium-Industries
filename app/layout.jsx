@@ -1,3 +1,4 @@
+import SiteFrame from '../components/SiteFrame'
 import '../styles/style.css'
 import '../styles/finish.css'
 import '../styles/cinema.css'
@@ -22,7 +23,9 @@ export default function RootLayout({ children }) {
         <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
-        <div id="sfa-root">{children}</div>
+        <div id="sfa-root">
+          <SiteFrame>{children}</SiteFrame>
+        </div>
       </body>
     </html>
   )
