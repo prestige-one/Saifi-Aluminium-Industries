@@ -50,7 +50,10 @@ const base = process.env.SFA_URL || 'http://127.0.0.1:3187'
         if (route === '/') {
           await page.locator('.sfa-header-row > .sfa-logo').click()
         } else if (route === '/contact-us') {
-          await page.locator('footer a[href="/contact-us"]').click()
+          const enquiries = page.getByRole('link', { name: 'Business Enquiries' })
+          assert.equal(await enquiries.getAttribute('href'), '/contact-us')
+          if (mobile) await enquiries.tap()
+          else await enquiries.click()
         } else {
           if (mobile) await page.tap('.sfa-menu')
           const nav = page.locator(mobile ? '.sfa-navigation' : 'header nav')
@@ -76,12 +79,20 @@ const base = process.env.SFA_URL || 'http://127.0.0.1:3187'
           })
         }
       }
-      if (width !== 820) await page.click('.sfa-skip')
+      await page.waitForSelector('#home.sfa-production-hero')
+      assert.equal(await page.locator('#home video, #home canvas, .sfa-skip').count(), 0)
       await page.evaluate(() => scrollTo({ top: innerHeight, behavior: 'instant' }))
       await page.waitForSelector('header[data-scrolled=true]')
-      await page.click('header .sfa-outline')
-      await page.waitForSelector('.sfa-modal[open]')
-      await page.keyboard.press('Escape')
+      assert(await page.locator('header .sfa-outline').isDisabled())
+      assert.equal(
+        await page.locator('header nav a, footer nav a, .sfa-navigation a, main a').count(),
+        0,
+      )
+      assert.equal(await page.locator('main .sfa-link:disabled').count(), 3)
+      assert.equal(await page.locator('footer nav span').count(), 8)
+      assert.equal(await page.locator('header nav span').count(), 5)
+      assert.equal(page.url(), base + '/')
+      assert.equal(await page.locator('dialog[open]').count(), 0)
       assert.deepEqual(errors, [])
       console.log('Fixed header and persistent logo', width, 'OK')
       await page.close()

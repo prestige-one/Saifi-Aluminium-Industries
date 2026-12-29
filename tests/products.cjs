@@ -20,15 +20,9 @@ const route = '/aluminium-products'
       p.on('response', (r) => {
         if (r.status() >= 400) errors.push(r.url())
       })
-      await p.goto(base)
-      for (const selector of ['header nav', '.sfa-navigation', '.sfa-end', '#products', 'footer nav']) {
-        assert.equal(await p.locator(selector + ' a[href="' + route + '"]').count(), 1)
-      }
-      if (width === 390) {
-        await p.click('.sfa-menu')
-        await p.click('.sfa-navigation a[href="' + route + '"]')
-      } else if (width === 1440) await p.click('header nav a[href="' + route + '"]')
-      else await p.click('#products .sfa-link')
+      await p.goto(base + '/about-us')
+      if (mobile) await p.click('.sfa-menu')
+      await p.locator((mobile ? '.sfa-navigation' : 'header nav') + ' a[href="' + route + '"]').click()
       await p.waitForURL(base + route)
       const motion = width === 1440 || width === 390
       if (motion) {

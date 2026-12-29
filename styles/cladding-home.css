@@ -1,0 +1,318 @@
+.sfa-cladding-hero .sfa-inner-shot {
+  object-position: 41% 57%;
+}
+#home.sfa-cladding-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding-block: var(--sfa-home-header);
+}
+.sfa-cladding-hero picture {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.sfa-cladding-hero .sfa-title {
+  padding-block: 0;
+  align-items: flex-start;
+}
+.sfa-cladding-hero.sfa-inner-banner::before {
+  background:
+    linear-gradient(#020b18cb, transparent 23%),
+    linear-gradient(90deg, #001327ec, #00152ab8 20%, #03112850 38%, transparent 48%);
+}
+.sfa-cladding-hero .sfa-title h1 {
+  max-width: 17.9ch;
+  letter-spacing: -0.027em;
+}
+.sfa-cladding-hero .sfa-title p {
+  margin-top: clamp(14px, 1.25vw, 24px);
+  font-size: clamp(15px, 1.15vw, 20px);
+  line-height: 1.45;
+  color: white;
+  max-width: min(47ch, 37vw);
+  text-shadow: 0 1px 8px #02081299;
+}
+.sfa-cladding-hero .sfa-actions {
+  margin-top: clamp(18px, 1.75vw, 32px);
+  gap: clamp(12px, 1.25vw, 22px);
+}
+.sfa-cladding-hero .sfa-actions > * {
+  font-size: clamp(13px, 1.02vw, 17px);
+  min-height: clamp(38px, 2.65vw, 44px);
+  padding-inline: clamp(14px, 1.45vw, 26px);
+}
+.sfa-cladding-home {
+  --space: clamp(54px, 5.3vw, 90px);
+}
+.sfa-cladding-home small {
+  font-size: clamp(11px, 0.84vw, 14px);
+}
+.sfa-cladding-home h2 {
+  font-size: clamp(27px, 2.65vw, 39px);
+}
+.sfa-cladding-home #saifi-services h2 {
+  max-width: none;
+}
+#group.sfa-group-feature {
+  color: #fff;
+  padding-block: clamp(46px, 5vw, 78px);
+  background:
+    linear-gradient(95deg, #07131ff7 8%, #081727ea 36%, #0a19286b 77%),
+    url(/sfa-brushed-blue.webp) center / cover;
+}
+.sfa-group-story {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.sfa-group-story h2 {
+  margin: 0 0 18px;
+}
+.sfa-group-story p {
+  color: #e2e8ee;
+}
+.sfa-group-story p + p {
+  margin-top: 12px;
+}
+.sfa-group-date {
+  width: fit-content;
+  justify-self: center;
+  text-align: center;
+}
+.sfa-group-date span {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  font-size: clamp(11px, 1vw, 15px);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-weight: 600;
+}
+.sfa-group-date span::before,
+.sfa-group-date span::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: #c7d4dd80;
+}
+.sfa-group-date time {
+  display: block;
+  font-size: min(15vw, 188px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+#manufacturing.sfa-inspection {
+  color: var(--dark);
+  background: #fff;
+}
+.sfa-inspection .sfa-process {
+  width: auto;
+  align-self: center;
+  padding: 0;
+}
+.sfa-inspection .sfa-process p {
+  color: #41474e;
+}
+.sfa-intro .sfa-panel-inspection img {
+  object-position: center;
+}
+.sfa-panel-inspection svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+.sfa-company-goals {
+  margin-top: 10px;
+}
+.sfa-company-goals > div {
+  display: flex;
+  gap: 34px;
+  border-bottom: 1px solid #cbd1d7;
+}
+.sfa-company-goals button {
+  color: #555d65;
+  padding-block: 12px;
+  font-size: 17px;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.sfa-company-goals button:hover,
+.sfa-company-goals button[aria-pressed='true'] {
+  color: var(--dark);
+}
+.sfa-company-goals button[aria-pressed='true'] {
+  border-color: var(--g);
+  font-weight: 600;
+}
+.sfa-company-goals p {
+  display: grid;
+  margin-top: 16px;
+}
+.sfa-company-goals p span {
+  grid-area: 1 / 1;
+}
+.sfa-company-goals p span[aria-hidden='true'] {
+  visibility: hidden;
+}
+.sfa-cladding-home #saifi-services {
+  background: #eef0f2;
+}
+.sfa-service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.55vw, 26px);
+  margin-top: 34px;
+}
+.sfa-service-grid article > div {
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+}
+.sfa-service-grid h3 {
+  font-size: clamp(16px, 1.44vw, 21px);
+  margin: 18px 0 9px;
+}
+.sfa-cladding-home #industries h2 {
+  max-width: 18ch;
+}
+.sfa-cladding-home #industries .sfa-visual {
+  grid-area: auto;
+  min-height: 0;
+}
+.sfa-cladding-home .sfa-index button {
+  color: #303a45;
+}
+.sfa-cladding-home .sfa-index button[aria-pressed='true'] {
+  color: #101418;
+  box-shadow: inset 0 -2px var(--g);
+}
+.sfa-cladding-home .sfa-index button:has(.sfa-progress) {
+  box-shadow: none;
+}
+.sfa-cladding-home .sfa-index i {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-sfa-reveal='entered'] .sfa-panel-inspection svg {
+    opacity: 1;
+  }
+  [data-sfa-reveal='entered'] .sfa-panel-inspection path {
+    stroke-dasharray: 92 550;
+    stroke-dashoffset: 92;
+    filter: drop-shadow(0 0 9px #09caff);
+    animation: sfa-panel-glint 2.8s ease-in-out 0.65s;
+  }
+  @keyframes sfa-panel-glint {
+    to {
+      stroke-dashoffset: -550;
+    }
+  }
+  .sfa-cladding-hero .sfa-title p {
+    animation: sfa-production-fade 650ms ease-out 180ms backwards;
+  }
+  .sfa-service-grid img {
+    transition: transform 800ms ease-out;
+  }
+  .sfa-service-grid article:hover img {
+    transform: scale(1.04);
+  }
+}
+@media (min-width: 801px) {
+  .sfa-inspection .sfa-intro {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .sfa-cladding-home #industries .sfa-showcase {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+}
+@media (max-width: 1050px) {
+  .sfa-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+  .sfa-service-grid article > div {
+    aspect-ratio: 1.35;
+  }
+  .sfa-service-grid h3 {
+    font-size: 19px;
+  }
+}
+@media (max-width: 800px) {
+  .sfa-intro .sfa-panel-inspection {
+    aspect-ratio: 1.5;
+  }
+  .sfa-group-story {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .sfa-group-date {
+    grid-row: 1;
+  }
+  .sfa-group-date time {
+    font-size: min(29vw, 155px);
+  }
+  .sfa-cladding-home #industries .sfa-visual {
+    aspect-ratio: 1.55;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .sfa-cladding-hero .sfa-inner-shot {
+    object-position: center 63%;
+  }
+  .sfa-cladding-hero.sfa-inner-banner::before {
+    background: linear-gradient(
+      #001125bf,
+      transparent 24%,
+      #010e1d24 47%,
+      #03152888 61%,
+      transparent 76%
+    );
+  }
+  .sfa-cladding-hero .sfa-title p {
+    max-width: min(40ch, 96%);
+    font-size: clamp(14px, 2.1vw, 18px);
+  }
+}
+@media (max-width: 600px) {
+  .sfa-cladding-hero .sfa-actions > * {
+    padding-inline: min(3.5vw, 16px);
+  }
+  .sfa-service-grid {
+    gap: 24px 14px;
+  }
+  .sfa-service-grid article > div {
+    aspect-ratio: 4/5;
+  }
+  .sfa-service-grid h3 {
+    font-size: clamp(15px, 4.1vw, 18px);
+    margin-top: 12px;
+    text-wrap: balance;
+  }
+  .sfa-service-grid p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .sfa-cladding-hero .sfa-title h1 {
+    font-size: clamp(26px, 3.7vw, 37px);
+  }
+  .sfa-cladding-hero .sfa-title p {
+    font-size: 14px;
+    max-width: 41vw;
+    margin-top: 10px;
+  }
+  .sfa-cladding-hero .sfa-actions {
+    margin-top: 14px;
+  }
+  .sfa-cladding-hero .sfa-actions > * {
+    font-size: 12px;
+    min-height: 32px;
+  }
+}

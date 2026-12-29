@@ -136,7 +136,7 @@
     gap: 14px;
   }
   .sfa-right .sfa-outline {
-    font-size: 11px;
+    font-size: clamp(12px, 3.3vw, 14px);
     min-height: 34px;
     padding: 0 12px;
   }

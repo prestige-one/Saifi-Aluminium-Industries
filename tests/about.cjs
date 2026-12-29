@@ -40,10 +40,7 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
         assert.equal(await p.locator('.sfa-precise').getAttribute('data-sfa-reveal'), 'pending')
         if (!mobile) await checkNativeWheel(p)
       }
-      await p.locator('header .sfa-outline').click()
-      await p.waitForSelector('dialog[open] form')
-      await p.keyboard.press('Escape')
-      await p.waitForSelector('dialog[open]', { state: 'detached' })
+      assert.equal(await p.locator('header .sfa-outline').getAttribute('href'), '/contact-us')
       for (const block of [
         '.sfa-origin',
         '.sfa-goals',
@@ -98,16 +95,15 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
       assert.equal(await menu.locator('[href="/aluminium-products"]').count(), 1)
       await checkMainMenu(menu)
       if (mobile) await p.keyboard.press('Escape')
-      // Return via Home with the opening sequence skipped so the About CTA is immediately reachable.
+      // The inner page can return home, but the homepage cannot link back during review.
       await p.emulateMedia({ reducedMotion: 'reduce' })
       await p.locator('footer nav a[href="/"]').click()
       await p.waitForURL(url + '/')
       assert.equal(
         await p.locator('header nav a[href="/about-us"],footer nav a[href="/about-us"]').count(),
-        2,
+        0,
       )
-      await p.locator('#about .sfa-link').click()
-      await p.waitForURL(url + '/about-us')
+      assert(await p.locator('#about .sfa-link').isDisabled())
       await p.close()
       console.log('About Us', width, 'OK')
     }

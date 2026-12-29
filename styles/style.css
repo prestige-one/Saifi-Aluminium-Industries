@@ -315,20 +315,24 @@ footer {
 }
 .sfa-final:before {
   background:
-    linear-gradient(90deg, transparent, #eef2ff35 25%, #f7cb5b 50%, #eef2ff35 75%, transparent)
-      center top / min(88%, 1200px) 1px no-repeat,
     linear-gradient(
-      to bottom,
-      #0b0d11 0%,
-      rgba(11, 13, 17, 0.79) 22%,
-      rgba(11, 13, 17, 0.38) 62%,
-      rgba(8, 13, 17, 0.46) 82%,
-      #080d11 100%
-    ),
+        90deg,
+        transparent,
+        #80b5df50 24%,
+        #9ccdf6 43%,
+        #edf8ff 50%,
+        #9ccdf6 57%,
+        #80b5df50 76%,
+        transparent
+      )
+      center top / min(88%, 1200px) 1px no-repeat,
+    linear-gradient(to bottom, #0b0d11 0%, #091625c9 22%, #081e3666 62%, #08182761 82%, #080d11 100%),
+    linear-gradient(#5078a0, #81acd3 58%, #abcae3 74%, #5886ae),
     var(--studio) center 67% / cover;
+  background-blend-mode: normal, normal, color, normal;
 }
 .sfa-final:after {
-  background: radial-gradient(ellipse 32% 5% at var(--spot, 50%) 72%, #ffd17e69, transparent);
+  background: radial-gradient(ellipse 32% 5% at var(--spot, 50%) 72%, #c4e6ff70, transparent);
   mix-blend-mode: screen;
 }
 .sfa-final small {

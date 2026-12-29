@@ -37,3 +37,7 @@ Aluminium Extrusions uses [Zulfugar Karimov’s photo of exterior metal louvers]
 [Mike Hindle’s photograph of the Ingenuity Building](https://unsplash.com/photos/modern-building-facade-with-repeating-vertical-elements-a8Slhd4Kvxw) shows the steel and aluminium facade at the University of Nottingham, UK. This stock photograph illustrates an application of aluminium. It does not represent a Saifi project.
 
 Unsplash lists the camera as SONY ILCE-7CM2 and the publication date as 20 January 2026. The local file `engineering.webp` is an 1800 × 1200 WebP rendition provided by Unsplash under the [Unsplash License](https://unsplash.com/license).
+
+# Architectural aluminium homepage
+
+OpenAI ImageGen created the desktop and portrait robot hero, four service images, panel inspection (`sfa-panel-scan.webp`) and office interiors. These illustrations do not document Saifi equipment, personnel, facilities or completed projects.

@@ -1,3 +1,22 @@
+.sfa-metal-type {
+  background:
+    repeating-linear-gradient(178deg, #f9fbfd1c 0 1px, #15181e15 1px 1.65px, transparent 1.65px 2.6px),
+    linear-gradient(
+      116deg,
+      #77828e 3%,
+      #f6f7f8 22%,
+      #99a1a9 36%,
+      #e2e5e8 45%,
+      #fff 51%,
+      #7d858e 72%,
+      #f4f8f9 86%,
+      #a4afb8 96%
+    );
+  color: transparent;
+  background-clip: text;
+  -webkit-text-stroke: 0.7px #fff9;
+  filter: drop-shadow(0 2px #424951) drop-shadow(0 6px 6px #040a11aa);
+}
 .sfa-intro {
   display: grid;
   grid-template-columns: 1fr 1.08fr;
@@ -91,7 +110,11 @@
   transition: transform 0.63s;
   z-index: -1;
 }
-:is(.sfa-primary, .sfa-link, .sfa-outline):hover:after,
+:is(.sfa-link, .sfa-outline):disabled {
+  cursor: default;
+  opacity: 1;
+}
+:is(.sfa-primary, .sfa-link, .sfa-outline):not(:disabled):hover:after,
 .sfa-stories button:hover .sfa-link:after {
   transform: translateX(114%) skewX(-24deg);
 }

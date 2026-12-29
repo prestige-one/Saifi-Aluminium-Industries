@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Placeholder from './Placeholder'
-import images from './images'
+import images, { photoAlt } from './images'
 import { useEffect } from 'react'
 import { useShowcaseRotation } from './useShowcaseRotation'
 export default function Showcase({ section, industry = false, blocked }) {
@@ -22,7 +22,7 @@ export default function Showcase({ section, industry = false, blocked }) {
         <div className="sfa-selector">
           <small>{label}</small>
           <h2>{heading}</h2>
-          <p>{intro}</p>
+          {intro && <p>{intro}</p>}
           <div className="sfa-index">
             {items.map(([title], i) => (
               <button
@@ -32,14 +32,14 @@ export default function Showcase({ section, industry = false, blocked }) {
                 onFocus={(e) => setFocused(e.currentTarget.matches(':focus-visible'))}
                 onBlur={() => setFocused(false)}
               >
-                <sup>0{i + 1}</sup>
+                {section.numbered !== false && <sup>0{i + 1}</sup>}
                 {title}
                 <i />
                 {active === i && <span ref={progress} className="sfa-progress" aria-hidden="true" />}
               </button>
             ))}
           </div>
-          {section.href ? (
+          {!cta ? null : section.href ? (
             <Link prefetch={false} className="sfa-link" href={section.href}>
               {cta}
             </Link>
@@ -48,15 +48,12 @@ export default function Showcase({ section, industry = false, blocked }) {
           )}
         </div>
         <figure className="sfa-visual">
-          <img
-            key={key}
-            src={images[key]}
-            loading="lazy"
-            alt={key === 'louvers' ? 'Metal sunshades on a glazed building façade' : name}
-          />
-          <figcaption aria-live={running ? 'off' : 'polite'}>
-            <p key={name}>{text}</p>
-          </figcaption>
+          <img key={key} src={images[key]} loading="lazy" alt={photoAlt[key] ?? name} />
+          {text && (
+            <figcaption aria-live={running ? 'off' : 'polite'}>
+              <p key={name}>{text}</p>
+            </figcaption>
+          )}
         </figure>
       </div>
     </section>

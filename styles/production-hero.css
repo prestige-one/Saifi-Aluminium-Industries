@@ -1,0 +1,130 @@
+#home.sfa-production-hero {
+  height: auto;
+  min-height: 100dvh;
+  padding: var(--sfa-home-header) 0;
+  background: #06111e;
+}
+
+.sfa-production-hero .sfa-inner-shot {
+  object-position: 68% 50%;
+}
+
+.sfa-production-hero.sfa-inner-banner::before {
+  background:
+    linear-gradient(#020813a8, transparent 22%),
+    linear-gradient(90deg, #03101ef5, #03101ec7 24%, #04101a69 46%, transparent 66%);
+}
+
+.sfa-production-hero .sfa-title {
+  padding-block: 0;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.sfa-production-hero .sfa-title small {
+  font-size: clamp(12px, 1.18vw, 21px);
+  letter-spacing: 0.13em;
+}
+
+.sfa-production-hero .sfa-title small::before {
+  width: 2.4em;
+  height: 0.2em;
+}
+
+.sfa-production-hero .sfa-title h1 {
+  max-width: 18ch;
+  text-wrap: balance;
+  font-size: clamp(34px, 3.85vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin-top: 0.35em;
+  text-shadow: 0 2px 12px #02081275;
+}
+
+.sfa-production-hero .sfa-actions {
+  justify-content: flex-start;
+  margin-top: clamp(18px, 1.8vw, 32px);
+  gap: clamp(10px, 1.15vw, 20px);
+}
+
+.sfa-production-hero .sfa-actions .sfa-outline {
+  background: #06101f4d;
+  border: 1px solid #fffe;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sfa-production-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .sfa-production-hero .sfa-title > :where(small, h1, .sfa-actions) {
+    animation: sfa-production-fade 650ms ease-out backwards;
+  }
+  .sfa-production-hero .sfa-title h1 {
+    animation-delay: 120ms;
+  }
+  .sfa-production-hero .sfa-title .sfa-actions {
+    animation-delay: 240ms;
+  }
+  .sfa-production-hero .sfa-title .sfa-actions:focus-within {
+    animation: none;
+  }
+}
+
+@media (min-width: 1221px) {
+  .sfa-header:has(~ .sfa-production-hero) .sfa-header-row,
+  .sfa-production-hero .sfa-title {
+    width: min(93%, 1680px);
+  }
+  .sfa-header:has(~ .sfa-production-hero) nav {
+    position: static;
+    transform: none;
+    font-size: clamp(13px, 1vw, 17px);
+    gap: clamp(22px, 2.7vw, 52px);
+  }
+  .sfa-header[data-scrolled='false']:has(~ .sfa-production-hero) .sfa-header-row > .sfa-logo {
+    width: min(19vw, 28svh, 270px);
+  }
+}
+
+@media (min-width: 701px) {
+  .sfa-production-hero .sfa-actions > * {
+    font-size: clamp(14px, 1vw, 18px);
+    min-height: clamp(44px, 3.15vw, 54px);
+    padding-inline: 1.65em;
+    border-radius: 99px;
+  }
+}
+
+/* Shade the left-aligned copy while keeping the conveyor visible below it. */
+@media (max-aspect-ratio: 1/1) {
+  .sfa-production-hero .sfa-inner-shot {
+    object-position: 71% 50%;
+  }
+  .sfa-production-hero.sfa-inner-banner::before {
+    background:
+      linear-gradient(180deg, #030d1be6, #04101c38 25%, transparent 40%),
+      radial-gradient(ellipse 110% 39% at left center, #03101ef5 12%, #03101ea6 62%, transparent);
+  }
+  .sfa-production-hero .sfa-title h1 {
+    font-size: min(8.2vw, 5.4svh, 54px);
+  }
+}
+
+@media (max-width: 700px) {
+  .sfa-production-hero .sfa-title small {
+    font-size: clamp(10px, 2.7vw, 12px);
+  }
+  .sfa-production-hero .sfa-title h1 {
+    font-size: clamp(26px, 8.2vw, 36px);
+  }
+  .sfa-production-hero .sfa-actions > * {
+    padding-inline: min(3vw, 10px);
+  }
+}

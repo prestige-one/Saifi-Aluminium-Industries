@@ -25,7 +25,7 @@ const route = '/sustainability'
       page.on('response', (r) => {
         if (r.status() >= 400) errors.push(r.url())
       })
-      await page.goto(base + (width === 820 ? '/aluminium-manufacturing' : '/'))
+      await page.goto(base + '/aluminium-manufacturing')
       if (entry === '.sfa-navigation') await page.click('.sfa-menu')
       await page.locator(entry + ' a[href="' + route + '"]').click()
       await page.waitForURL(base + route)

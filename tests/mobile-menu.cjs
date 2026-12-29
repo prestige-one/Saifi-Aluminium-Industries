@@ -47,12 +47,20 @@ const base = process.env.SFA_URL || 'http://127.0.0.1:3187'
         await menu.evaluate((el) => getComputedStyle(el).animationName),
         reduced ? 'none' : 'sfa-menu-in',
       )
-      await checkMainMenu(menu.locator('.sfa-navigation'))
+      if (route === '/') {
+        assert.equal(await menu.locator('.sfa-navigation a').count(), 0)
+        assert.equal(await menu.locator('.sfa-navigation span').count(), 5)
+        await menu.locator('.sfa-navigation span').first().tap()
+        assert.equal(p.url(), base + '/')
+        assert(await menu.isVisible())
+      } else {
+        await checkMainMenu(menu.locator('.sfa-navigation'))
+      }
       assert(await menu.locator('.sfa-logo img').evaluate((i) => i.naturalWidth > 0))
       assert.equal(await menu.locator('.sfa-menu-socials svg').count(), 3)
       assert(
         await menu
-          .locator('.sfa-navigation a')
+          .locator('.sfa-navigation > *')
           .first()
           .evaluate((el) => parseFloat(getComputedStyle(el).fontSize) <= 17),
       )

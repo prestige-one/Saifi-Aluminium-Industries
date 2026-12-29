@@ -10,7 +10,7 @@ const base = process.env.SFA_URL || 'http://127.0.0.1:3187'
     for (const [width, entry] of [
       [1440, 'header nav'],
       [390, '.sfa-navigation'],
-      [820, '#industries'],
+      [820, 'footer nav'],
       [320, 'footer nav'],
     ]) {
       const phone = width <= 800
@@ -25,7 +25,7 @@ const base = process.env.SFA_URL || 'http://127.0.0.1:3187'
       page.on('response', (response) => {
         if (response.status() >= 400) errors.push(response.url())
       })
-      await page.goto(base)
+      await page.goto(base + '/about-us')
       if (entry === '.sfa-navigation') await page.click('.sfa-menu')
       await page.locator(entry + ' a[href="/industries"]').click()
       await page.waitForURL(base + '/industries')

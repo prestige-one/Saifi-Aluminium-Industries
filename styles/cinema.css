@@ -105,6 +105,9 @@ nav a:hover {
   height: auto;
 }
 .sfa-right .sfa-outline {
+  font-size: clamp(15px, 1.05vw, 17px);
+  font-weight: 600;
+  white-space: nowrap;
   min-height: 40px;
   padding-inline: 21px;
 }

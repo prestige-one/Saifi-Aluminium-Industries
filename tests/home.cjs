@@ -1,4 +1,3 @@
-const { checkMainMenu } = require('./navigation.cjs')
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
@@ -28,8 +27,8 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
           'home',
           'about',
           'group',
-          'products',
           'manufacturing',
+          'saifi-services',
           'industries',
           'sustainability',
           'contact',
@@ -59,17 +58,22 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
       )
       if (width <= 1220) await p.click('.sfa-menu')
       const nav = p.locator(width <= 1220 ? '.sfa-navigation' : 'header nav')
-      await checkMainMenu(nav)
+      assert.equal(await nav.locator('a').count(), 0)
+      assert.equal(await nav.locator('span').count(), 5)
       assert(!(await nav.innerText()).toLowerCase().includes('insights'))
       assert(
         await nav
-          .locator('a')
+          .locator('span')
           .evaluateAll((els) => els.every((e) => getComputedStyle(e).textTransform === 'uppercase')),
       )
       if (width <= 1220) await p.keyboard.press('Escape')
-      assert.equal(await p.locator('footer nav a[href="#"]').innerText(), 'Insights')
+      assert.equal(await p.locator('footer nav a').count(), 0)
+      assert.equal(await p.locator('footer nav span').count(), 8)
       if (width === 390 || width === 1440) {
-        await p.click('header .sfa-outline')
+        const footer = p.locator('footer')
+        await footer.scrollIntoViewIfNeeded()
+        await footer.screenshot({ path: 'test-results/footer-' + width + '.png' })
+        await p.click('footer .sfa-primary')
         const form = p.locator('dialog[open] form')
         await form.waitFor()
         const centerOffset = await form.evaluate((el) => {
@@ -122,7 +126,7 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
         await p.screenshot({ path: 'test-results/form-' + width + '.png' })
         await p.keyboard.press('Escape')
         await p.waitForSelector('dialog[open]', { state: 'detached' })
-        for (const a of await p.locator('main a[href="#"],footer a[href="#"]').all()) {
+        for (const a of await p.locator('main .sfa-link:disabled, header .sfa-outline:disabled').all()) {
           await a.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
           const y = await p.evaluate(() => scrollY)
           await a.evaluate((el) => el.click())
@@ -133,18 +137,19 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
         await p.click('footer .sfa-primary')
         await p.waitForSelector('dialog[open] form')
         await p.click('.sfa-close')
-        for (const id of ['products', 'industries']) {
-          const s = p.locator('#' + id)
-          for (const btn of await s.locator('.sfa-index button').all()) {
-            await btn.click()
-            assert.equal(await btn.getAttribute('aria-pressed'), 'true')
-            await s.locator('img').evaluate((img) => img.decode())
-          }
+        const s = p.locator('#industries')
+        for (const btn of await s.locator('.sfa-index button').all()) {
+          await btn.click()
+          assert.equal(await btn.getAttribute('aria-pressed'), 'true')
+          await s.locator('img').evaluate((img) => img.decode())
         }
       }
       console.log(width, 'OK')
       await p.close()
     }
+    assert.deepEqual(errors, [])
+    assert.deepEqual(posts, [url + '/api/enquiries', url + '/api/enquiries'])
+    if (!require('node:fs').existsSync('app/home-2/page.jsx')) return
     const p = await browser.newPage({
       viewport: { width: 390, height: 844 },
       hasTouch: true,
@@ -153,7 +158,7 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
     await p.addInitScript(() => {
       window.OffscreenCanvas = undefined
     })
-    await p.goto(url)
+    await p.goto(url + '/home-2')
     await p.waitForSelector('[data-engine=light]', { timeout: 3500 })
     await p.waitForTimeout(1100)
     await p.screenshot({ path: 'test-results/light.png' })
@@ -174,10 +179,8 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
     await p.waitForSelector('#industries .sfa-index button:nth-child(2)[aria-pressed=true]', {
       timeout: 5200,
     })
-    assert.deepEqual(errors, [])
-    assert.deepEqual(posts, [url + '/api/enquiries', url + '/api/enquiries'])
     console.log(
-      'Navigation, preview form, placeholder links, tabs, reduced motion and lightweight fallback passed.',
+      'Navigation, preview form, disabled links, tabs, reduced motion and lightweight fallback passed.',
     )
   } finally {
     await browser.close()

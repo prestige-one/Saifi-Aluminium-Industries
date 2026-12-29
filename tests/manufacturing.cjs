@@ -11,7 +11,7 @@ const route = '/aluminium-manufacturing'
     for (const [width, entry] of [
       [1440, 'header nav'],
       [390, '.sfa-navigation'],
-      [820, '#manufacturing'],
+      [820, 'footer nav'],
       [320, 'footer nav'],
     ]) {
       const page = await browser.newPage({
@@ -24,7 +24,7 @@ const route = '/aluminium-manufacturing'
       page.on('response', (r) => {
         if (r.status() >= 400) errors.push(r.url())
       })
-      await page.goto(base)
+      await page.goto(base + '/about-us')
       if (entry === '.sfa-navigation') await page.click('.sfa-menu')
       await page.locator(entry + ' a[href="' + route + '"]').click()
       await page.waitForURL(base + route)

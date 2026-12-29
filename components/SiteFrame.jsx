@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import BackToTop from './BackToTop'
 import MobileMenu from './MobileMenu'
+import InnerPageLink, { useHomepagePreview } from './InnerPageLink'
 import Placeholder from './Placeholder'
 import images from './images'
 import copy from './content.json'
@@ -14,6 +15,7 @@ const Dialog = dynamic(() => import('./Dialog'), { ssr: false })
 const SiteContext = createContext(null)
 export const useSite = () => useContext(SiteContext)
 const { links } = copy
+const constructionLinks = { 2: 'Products & Services', 3: 'Applications' }
 const pages = {
   1: '/about-us',
   2: copy.products.href,
@@ -42,14 +44,18 @@ function Nav({ footer = false }) {
   const { home } = useSite()
   const pathname = usePathname()
   const items = footer ? footerLinks : mainLinks
+  const preview = useHomepagePreview()
   return items.map((i) => {
+    const label =
+      pathname === '/' || pathname === '/home-9' ? (constructionLinks[i] ?? links[i]) : links[i]
+    if (preview) return <span key={i}>{label}</span>
     const href = i === 0 ? (home ? '#home' : '/') : pages[i]
     if (!href) {
       return footer ? <Placeholder key={i}>{links[i]}</Placeholder> : <span key={i}>{links[i]}</span>
     }
     return (
       <Link key={i} prefetch={false} href={href} aria-current={pathname === href ? 'page' : undefined}>
-        {links[i]}
+        {label}
       </Link>
     )
   })
@@ -57,6 +63,7 @@ function Nav({ footer = false }) {
 
 function Header() {
   const { home, contact } = useSite()
+  const isContact = usePathname() === pages[7]
   const marker = useRef(null)
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
@@ -75,9 +82,17 @@ function Header() {
             <Nav />
           </nav>
           <div className="sfa-right">
-            <button className="sfa-outline" onClick={contact}>
+            <InnerPageLink
+              className="sfa-outline"
+              href={pages[7]}
+              onNavigate={(event) => {
+                if (!isContact) return
+                event.preventDefault()
+                contact()
+              }}
+            >
               Business Enquiries
-            </button>
+            </InnerPageLink>
             <MobileMenu logo={<Logo />}>
               <Nav />
             </MobileMenu>
@@ -90,7 +105,8 @@ function Header() {
 
 function Footer() {
   const { contact } = useSite()
-  const isContact = usePathname() === pages[7]
+  const pathname = usePathname()
+  const isContact = pathname === pages[7]
   return (
     <footer id="contact">
       {!isContact && (
@@ -126,7 +142,7 @@ function Footer() {
 
 export default function SiteFrame({ children }) {
   const pathname = usePathname()
-  const home = pathname === '/'
+  const home = pathname === '/' || /^\/home-(?:[1-9]|10)$/.test(pathname)
   const [enquiring, show] = useState(false)
   useSectionFade(pathname)
   useEffect(() => {
@@ -135,11 +151,13 @@ export default function SiteFrame({ children }) {
   function contact() {
     const inline = document.getElementById('sfa-contact-enquiry')
     if (!inline) return show(true)
+    // Measure the final layout even when the entrance animation is still running.
+    inline.closest('[data-sfa-reveal]')?.removeAttribute('data-sfa-reveal')
+    inline.focus({ preventScroll: true })
     inline.scrollIntoView({
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       block: 'start',
     })
-    inline.focus({ preventScroll: true })
   }
   return (
     <SiteContext.Provider value={{ home, enquiring, contact }}>
