@@ -83,7 +83,7 @@ const base = process.env.SFA_URL || 'http://127.0.0.1:3187'
       assert.equal(await page.locator('#home video, #home canvas, .sfa-skip').count(), 0)
       await page.evaluate(() => scrollTo({ top: innerHeight, behavior: 'instant' }))
       await page.waitForSelector('header[data-scrolled=true]')
-      assert(await page.locator('header .sfa-outline').isDisabled())
+      assert.equal(await page.locator('header .sfa-outline').getAttribute('href'), '/contact-us')
       assert.equal(
         await page.locator('header nav a, footer nav a, .sfa-navigation a, main a').count(),
         0,
@@ -92,6 +92,9 @@ const base = process.env.SFA_URL || 'http://127.0.0.1:3187'
       assert.equal(await page.locator('footer nav span').count(), 8)
       assert.equal(await page.locator('header nav span').count(), 5)
       assert.equal(page.url(), base + '/')
+      await page.getByRole('link', { name: 'Business Enquiries' }).click()
+      await page.waitForURL(base + '/contact-us')
+      await page.waitForSelector('#sfa-contact-enquiry form')
       assert.equal(await page.locator('dialog[open]').count(), 0)
       assert.deepEqual(errors, [])
       console.log('Fixed header and persistent logo', width, 'OK')

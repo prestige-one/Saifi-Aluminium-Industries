@@ -126,7 +126,7 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
         await p.screenshot({ path: 'test-results/form-' + width + '.png' })
         await p.keyboard.press('Escape')
         await p.waitForSelector('dialog[open]', { state: 'detached' })
-        for (const a of await p.locator('main .sfa-link:disabled, header .sfa-outline:disabled').all()) {
+        for (const a of await p.locator('main .sfa-link:disabled').all()) {
           await a.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
           const y = await p.evaluate(() => scrollY)
           await a.evaluate((el) => el.click())

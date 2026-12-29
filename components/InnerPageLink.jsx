@@ -8,16 +8,16 @@ export function useHomepagePreview() {
   return usePathname() === '/'
 }
 
-export default function InnerPageLink({ children, className = 'sfa-link', href, onNavigate }) {
+export default function InnerPageLink({ children, href }) {
   if (useHomepagePreview()) {
     return (
-      <button type="button" className={className} disabled>
+      <button type="button" className="sfa-link" disabled>
         {children}
       </button>
     )
   }
   return (
-    <Link className={className} href={href} prefetch={false} onNavigate={onNavigate}>
+    <Link className="sfa-link" href={href} prefetch={false}>
       {children}
     </Link>
   )

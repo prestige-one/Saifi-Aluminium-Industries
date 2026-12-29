@@ -48,9 +48,9 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
           'Manufacturing',
           'Sustainability',
         ])
-        assert.equal(await page.locator('a:not([href^="#"])').count(), 0)
+        assert.equal(await page.locator('a:not([href^="#"])').count(), 1)
         assert.equal(await page.locator('main button.sfa-link:disabled').count(), 3)
-        assert(await page.locator('header .sfa-outline').isDisabled())
+        assert.equal(await page.locator('header .sfa-outline').getAttribute('href'), '/contact-us')
         const current = await page
           .locator('#home img')
           .evaluate((img) => new URL(img.currentSrc).pathname)
@@ -108,8 +108,9 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
       )
       await page.screenshot({ path: 'test-results/' + hero + '-home-' + width + '.jpg', quality: 93 })
       if (width === 1440 || width === 390) {
-        await page.click('#home button')
+        await page.locator('#home').getByRole('button', { name: 'Get in Touch' }).click()
         await page.waitForSelector('dialog[open] form')
+        assert.equal(page.url(), url + '/')
         await page.keyboard.press('Escape')
         await page.waitForSelector('dialog[open]', { state: 'detached' })
         await page.mouse.wheel(0, height)

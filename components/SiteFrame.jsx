@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import BackToTop from './BackToTop'
 import MobileMenu from './MobileMenu'
-import InnerPageLink, { useHomepagePreview } from './InnerPageLink'
+import { useHomepagePreview } from './InnerPageLink'
 import Placeholder from './Placeholder'
 import images from './images'
 import copy from './content.json'
@@ -82,9 +82,10 @@ function Header() {
             <Nav />
           </nav>
           <div className="sfa-right">
-            <InnerPageLink
+            <Link
               className="sfa-outline"
               href={pages[7]}
+              prefetch={false}
               onNavigate={(event) => {
                 if (!isContact) return
                 event.preventDefault()
@@ -92,7 +93,7 @@ function Header() {
               }}
             >
               Business Enquiries
-            </InnerPageLink>
+            </Link>
             <MobileMenu logo={<Logo />}>
               <Nav />
             </MobileMenu>
