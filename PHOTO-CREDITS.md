@@ -40,4 +40,4 @@ Unsplash lists the camera as SONY ILCE-7CM2 and the publication date as 20 Janua
 
 # Architectural aluminium homepage
 
-OpenAI ImageGen created the desktop and portrait robot hero, four service images, panel inspection (`sfa-panel-scan.webp`) and office interiors. These illustrations do not document Saifi equipment, personnel, facilities or completed projects.
+OpenAI ImageGen created the desktop and portrait aluminium panel production line hero, commercial building, four service images, panel inspection (`sfa-panel-scan.webp`), sheet forming and office interiors. These illustrations do not document Saifi equipment, personnel, facilities or completed projects.

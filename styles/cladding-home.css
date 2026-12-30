@@ -1,16 +1,16 @@
+.sfa-cladding-hero > picture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 .sfa-cladding-hero .sfa-inner-shot {
-  object-position: 41% 57%;
+  object-position: 94% 95%;
 }
 #home.sfa-cladding-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
   padding-block: var(--sfa-home-header);
-}
-.sfa-cladding-hero picture {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
 }
 .sfa-cladding-hero .sfa-title {
   padding-block: 0;
@@ -19,7 +19,7 @@
 .sfa-cladding-hero.sfa-inner-banner::before {
   background:
     linear-gradient(#020b18cb, transparent 23%),
-    linear-gradient(90deg, #001327ec, #00152ab8 20%, #03112850 38%, transparent 48%);
+    linear-gradient(90deg, #001327df, #00152ab8 23%, #03112891 36%, transparent 50%);
 }
 .sfa-cladding-hero .sfa-title h1 {
   max-width: 17.9ch;
@@ -51,8 +51,18 @@
 .sfa-cladding-home h2 {
   font-size: clamp(27px, 2.65vw, 39px);
 }
+.sfa-cladding-home #saifi-services small {
+  justify-content: center;
+}
+.sfa-cladding-home #saifi-services small::after {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--g);
+}
 .sfa-cladding-home #saifi-services h2 {
   max-width: none;
+  text-align: center;
 }
 #group.sfa-group-feature {
   color: #fff;
@@ -175,6 +185,7 @@
   aspect-ratio: 4/5;
 }
 .sfa-service-grid h3 {
+  text-align: center;
   font-size: clamp(16px, 1.44vw, 21px);
   margin: 18px 0 9px;
 }
@@ -206,7 +217,7 @@
     stroke-dasharray: 92 550;
     stroke-dashoffset: 92;
     filter: drop-shadow(0 0 9px #09caff);
-    animation: sfa-panel-glint 2.8s ease-in-out 0.65s;
+    animation: sfa-panel-glint 2.8s linear 0.65s infinite;
   }
   @keyframes sfa-panel-glint {
     to {
@@ -261,18 +272,26 @@
     aspect-ratio: 1.55;
   }
 }
+/* Keep the workers and console together on narrower screens. */
+@media (max-aspect-ratio: 3/2) {
+  .sfa-cladding-hero .sfa-inner-shot {
+    top: auto;
+    height: 61vw;
+    object-position: 84% center;
+    mask-image: linear-gradient(transparent, #000 19%);
+  }
+}
 @media (max-aspect-ratio: 1/1) {
   .sfa-cladding-hero .sfa-inner-shot {
-    object-position: center 63%;
+    height: min(49%, 85vw);
+    object-position: right bottom;
+    mask-image: linear-gradient(transparent, #000 34%);
   }
   .sfa-cladding-hero.sfa-inner-banner::before {
-    background: linear-gradient(
-      #001125bf,
-      transparent 24%,
-      #010e1d24 47%,
-      #03152888 61%,
-      transparent 76%
-    );
+    bottom: 50%;
+    background:
+      linear-gradient(#06111eba, #06111e 92%),
+      url(/sfa-factory-team-portrait.webp) center top / auto 325%;
   }
   .sfa-cladding-hero .sfa-title p {
     max-width: min(40ch, 96%);

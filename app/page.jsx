@@ -47,9 +47,9 @@ export default function Page() {
         as="section"
         id="home"
         bannerClass="sfa-production-hero sfa-cladding-hero"
-        image="/sfa-robot-hero.webp"
-        portrait="/sfa-robot-portrait.webp"
-        imageSize={[1672, 941]}
+        image="/sfa-factory-team-hero.webp"
+        portrait="/sfa-factory-team-portrait.webp"
+        imageSize={[3344, 1882]}
         label={copy.name}
         title={copy.hero[4]}
         description="We manufacture, supply, install and maintain aluminium façades, glass systems and architectural metalwork."
@@ -58,7 +58,7 @@ export default function Page() {
       </PageBanner>
       <main className="sfa-cladding-home">
         <CompanyIntro />
-        <Group content={copy.group} featured />
+        <Group content={{ ...copy.group, cta: 'Read More' }} featured />
         <Manufacturing content={copy.manufacturing} inspection>
           <CompanyGoals vision={copy.manufacturing.intro} />
         </Manufacturing>

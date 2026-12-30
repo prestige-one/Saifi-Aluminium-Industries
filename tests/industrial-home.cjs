@@ -38,7 +38,7 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
       await page.evaluate(() => document.fonts.ready)
       await page.locator('#home img').evaluate((img) => img.decode())
       const production = route === '/'
-      const hero = production ? 'robot' : 'press'
+      const hero = production ? 'factory-team' : 'press'
       assert.equal(await page.locator('#home img').getAttribute('src'), '/sfa-' + hero + '-hero.webp')
       if (production) {
         assert.deepEqual(await page.locator('header nav span').allTextContents(), [
@@ -54,7 +54,8 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
         const current = await page
           .locator('#home img')
           .evaluate((img) => new URL(img.currentSrc).pathname)
-        assert.equal(current, width <= height ? '/sfa-robot-portrait.webp' : '/sfa-robot-hero.webp')
+        assert.equal(current, width <= height ? '/sfa-factory-team-portrait.webp' : '/sfa-factory-team-hero.webp')
+        assert.equal(await page.locator('#home img').evaluate((img) => img.naturalWidth), width <= height ? 1672 : 3344)
         assert.equal(await page.locator('#home h1').textContent(), 'Engineering the Future of Aluminium')
         assert.doesNotMatch(await page.locator('#home').innerText(), /manufactured in/i)
         const parts = page.locator('#home .sfa-title > *')
@@ -110,7 +111,7 @@ const url = process.env.SFA_URL || 'http://127.0.0.1:3187'
       if (width === 1440 || width === 390) {
         await page.locator('#home').getByRole('button', { name: 'Get in Touch' }).click()
         await page.waitForSelector('dialog[open] form')
-        assert.equal(page.url(), url + '/')
+        assert.equal(page.url(), url + route)
         await page.keyboard.press('Escape')
         await page.waitForSelector('dialog[open]', { state: 'detached' })
         await page.mouse.wheel(0, height)
